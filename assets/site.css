@@ -319,7 +319,7 @@ a { color: inherit; text-decoration: none; }
 .case-back:hover { color: var(--text); }
 .case-brand { width: min(100%, 138svh); margin-inline: auto; }
 .case-heading {
-  display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 2rem;
+  display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 2rem;
   padding-top: clamp(1.8rem, 5vw, 5rem);
 }
 .case-heading .eyebrow { margin-bottom: .55rem; }
@@ -427,13 +427,14 @@ a { color: inherit; text-decoration: none; }
   .dossier-copy .features > div { break-inside: avoid; }
 }
 
-.case-rem404 .case-heading .outline-link { margin-top: 1rem; }
+.case-action, .profile-email { border-radius: 100vmax; padding-inline: 1.1rem; }
+.case-action { margin-top: 1.1rem; }
 
 .profile-hero {
   padding-block: clamp(3rem, 8vw, 8rem);
   border-bottom: 1px solid var(--hairline);
 }
-.profile-hero .wrap, .profile-work { max-width: 70rem; }
+.profile-hero .wrap, .profile-work, .profile-contact { max-width: 70rem; }
 .profile-hero h1 {
   margin-block: .75rem 1rem;
   font-size: clamp(3rem, 8vw, 7rem);
@@ -456,8 +457,14 @@ a { color: inherit; text-decoration: none; }
 .profile-project dl { display: grid; gap: .85rem; }
 .profile-project dt { margin-bottom: .2rem; font-weight: 630; }
 .profile-project dd { color: var(--muted); }
+.profile-contact {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.15rem 2rem;
+  padding-block: clamp(2rem, 5vw, 4.5rem); border-top: 1px solid var(--hairline);
+}
+.profile-contact h2 { font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 600; letter-spacing: -.04em; }
+.profile-contact p { margin-top: .65rem; color: var(--muted); }
 .dossier-details summary { width: fit-content; font-weight: 600; cursor: pointer; }
 .dossier-details .features { margin-top: 1rem; }
 @media (max-width: 660px) {
-  .profile-project { grid-template-columns: 1fr; }
+  .profile-project, .profile-contact { grid-template-columns: 1fr; }
 }
