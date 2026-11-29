@@ -14,6 +14,9 @@
   --border: #484848;
   --hairline: #2c2c2c;
   --accent: #e7e8e3;
+  --studio-paper: #e8ebe3;
+  --studio-ink: #171a17;
+  --studio-muted: #414840;
   --gutter: clamp(1.25rem, 6.35vw, 7rem);
   --header: 4.2rem;
   --work-nav: 3.25rem;
@@ -67,7 +70,7 @@ a { color: inherit; text-decoration: none; }
 .studio-mission {
   --studio-step: clamp(10rem, 42svh, 23rem);
   --studio-closing-extra: .6;
-  background: #e8ebe3; color: #171a17;
+  background: var(--studio-paper); color: var(--studio-ink);
   scroll-margin-top: calc(-1 * var(--work-nav));
 }
 .studio-mission-scenes { max-width: 73rem; }
@@ -88,7 +91,7 @@ a { color: inherit; text-decoration: none; }
 }
 .studio-mission p {
   max-inline-size: 57ch; margin-top: clamp(.85rem, 2.2vw, 1.6rem);
-  font-size: clamp(1rem, 1.7vw, 1.26rem); line-height: 1.65; color: #414840;
+  font-size: clamp(1rem, 1.7vw, 1.26rem); line-height: 1.65; color: var(--studio-muted);
 }
 .studio-mission h2 {
   max-inline-size: 17em; font-size: clamp(2rem, 5.1vw, 4.75rem); line-height: 1.12;
@@ -430,18 +433,61 @@ a { color: inherit; text-decoration: none; }
 .case-action, .profile-email { border-radius: 100vmax; padding-inline: 1.1rem; }
 .case-action { margin-top: 1.1rem; }
 
+.company-hero {
+  background: var(--studio-paper); color: var(--studio-ink);
+  padding-block: clamp(3rem, 9vw, 8rem);
+}
+.company-hero-layout, .company-origin, .company-publications { max-width: 70rem; }
+.company-hero-layout, .company-origin {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.25rem, 5vw, 4rem);
+}
+.company-hero .eyebrow { color: var(--studio-muted); }
+.company-hero h1 {
+  margin-top: .75rem; max-width: 13em; font-size: clamp(2.6rem, 6.6vw, 6rem);
+  font-weight: 640; letter-spacing: -.055em;
+}
+.company-lead { max-width: 45ch; color: var(--studio-muted); font-size: clamp(1.03rem, 1.65vw, 1.24rem); line-height: 1.68; }
+.company-actions { display: flex; flex-wrap: wrap; gap: 0 1.35rem; margin-top: .85rem; }
+.company-hero .text-link:hover { color: var(--studio-ink); text-decoration-thickness: 2px; }
+.company-hero :focus-visible { outline-color: var(--studio-ink); }
+.company-origin, .company-publications { padding-block: clamp(2.5rem, 7vw, 6rem); }
+.company-origin { align-items: center; border-bottom: 1px solid var(--hairline); }
+.company-origin h2, .company-publications h2 {
+  font-size: clamp(1.85rem, 3.8vw, 3.4rem); font-weight: 620; letter-spacing: -.045em;
+}
+.company-origin p { max-width: 48ch; margin-block: 1rem; color: var(--muted); line-height: 1.7; }
+.company-origin .exhibition-case-artwork { margin: 0; }
+.company-actions a, .company-origin a, .company-publication-list a, .profile-hero .text-link {
+  display: inline-flex; align-items: center; gap: .4em; min-block-size: 2.75rem; width: fit-content;
+}
+.company-publication-list { margin: clamp(1.25rem, 3.5vw, 3rem) 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--hairline); }
+.company-publication-list li {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem;
+  border-top: 1px solid var(--hairline); padding-block: clamp(1rem, 3vw, 2rem);
+}
+.company-publication-list h3 { font-size: clamp(1.45rem, 3vw, 2.4rem); font-weight: 620; letter-spacing: -.045em; }
+.company-publication-list p { max-width: 52ch; color: var(--muted); }
+.company-publication-list .company-publication-label { color: var(--text); font-weight: 600; margin-bottom: .2rem; }
+@media (min-width: 740px) {
+  .company-hero-layout { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); align-items: end; }
+  .company-origin { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+  .company-publication-list li { grid-template-columns: minmax(0, .64fr) minmax(0, 1.5fr) minmax(0, .75fr); gap: 1.25rem; align-items: center; }
+  .company-publication-list a { justify-self: end; }
+}
+
 .profile-hero {
   padding-block: clamp(3rem, 8vw, 8rem);
   border-bottom: 1px solid var(--hairline);
 }
-.profile-hero .wrap, .profile-work, .profile-contact { max-width: 70rem; }
+.profile-hero .wrap, .profile-responsibilities, .profile-work, .profile-contact { max-width: 70rem; }
 .profile-hero h1 {
   margin-block: .75rem 1rem;
   font-size: clamp(3rem, 8vw, 7rem);
   font-weight: 600;
   letter-spacing: -.06em;
 }
-.profile-hero p:last-child { max-width: 46ch; color: var(--muted); font-size: clamp(1rem, 2vw, 1.3rem); }
+.profile-intro { max-width: 54ch; color: var(--muted); font-size: clamp(1rem, 2vw, 1.3rem); }
+.profile-hero .text-link { margin-top: 1rem; }
 .profile-work { padding-block: clamp(2.5rem, 6vw, 5rem); }
 .profile-work > h2 { margin-bottom: 1.6rem; font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 600; }
 .profile-project {
