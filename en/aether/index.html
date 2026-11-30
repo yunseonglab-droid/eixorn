@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
-<meta name="description" content="An image engine that repairs damaged photographs and upscales them up to 4×.">
+<meta name="description" content="Repair gaps in old photographs and use archival references to recover obscured areas of a building façade. Colorize black-and-white or sepia photographs and upscale up to 4× in the same workspace.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EIXORN">
 <meta property="og:title" content="Aether | EIXORN">
-<meta property="og:description" content="An image engine that repairs damaged photographs and upscales them up to 4×.">
+<meta property="og:description" content="Repair gaps in old photographs and use archival references to recover obscured areas of a building façade. Colorize black-and-white or sepia photographs and upscale up to 4× in the same workspace.">
 <meta property="og:image" content="https://yunseonglab-droid.github.io/eixorn/assets/eixorn-share-en.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <title>Aether | EIXORN</title>
 <link rel="icon" href="/eixorn/assets/eixorn-favicon.png?v=fold-mark" type="image/png" sizes="48x48">
 <link rel="icon" href="/eixorn/assets/eixorn-favicon.svg" type="image/svg+xml" sizes="any">
-<link rel="stylesheet" href="/eixorn/assets/site.css?v=product-actions-20261129">
+<link rel="stylesheet" href="/eixorn/assets/site.css?v=aether-photo-study-20261130">
 
 <script src="/eixorn/assets/site.js?v=hover-product-details-20261128" defer></script>
 </head>
@@ -43,11 +43,33 @@
       <video data-logo-film="/eixorn/assets/aether-home.mp4?v=startup" width="1280" height="720" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       </div>
       <div class="case-heading">
-        <div><p class="eyebrow">Image restoration and enhancement engine</p><h2>Restore photos and bring out the detail.</h2></div>
-        <div><p>An image engine that repairs damaged photographs and upscales them up to 4×.</p><a class="outline-link case-action" href="#product-demo">Compare before and after<span aria-hidden="true">↓</span></a></div>
+        <div><p class="eyebrow">Image restoration and enhancement engine</p><h2>Repair torn photographs and obscured building façades.</h2></div>
+        <div><p>Repair gaps in old photographs and use archival references to recover obscured areas of a building façade. Colorize black-and-white or sepia photographs and upscale up to 4× in the same workspace.</p><a class="outline-link case-action" href="#photo-restoration">See old photo repair<span aria-hidden="true">↓</span></a> <a class="text-link aether-building-link" href="#product-demo">Compare the building photo <span aria-hidden="true">↓</span></a></div>
       </div>
     </div></section>
-    <section class="case-demo case-demo-aether" id="product-demo" tabindex="-1" aria-label="Experience and verification"><div class="wrap"><figure class="compare-figure" aria-labelledby="case-aether-comparison-title" data-comparison>
+    <section class="aether-photo-study" id="photo-restoration" aria-labelledby="photo-restoration-title"><div class="wrap">
+      <header><h2 id="photo-restoration-title">Repairing a tear in an archival photograph</h2><p>We added a test tear to a copy of a 1936 photograph held by the Library of Congress, then marked and repaired the white line in Aether.</p></header>
+      <ol class="aether-photo-frames" role="list">
+        <li><figure>
+          <img src="/eixorn/assets/aether-case/input.webp" width="445" height="540" loading="lazy" decoding="async" alt="An added white diagonal line runs through the photograph.">
+          <figcaption><strong>Before repair</strong></figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="/eixorn/assets/aether-case/mask.webp" width="445" height="540" loading="lazy" decoding="async" alt="Mint highlights the area selected for repair.">
+          <figcaption><strong>Repair selection</strong></figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="/eixorn/assets/aether-case/repair.webp" width="445" height="540" loading="lazy" decoding="async" alt="The 445 × 540 px result after filling the marked line.">
+          <figcaption><strong>After tear repair</strong></figcaption>
+        </figure></li>
+      </ol>
+      <div class="aether-photo-proof"><p>With only tear repair applied at the original size, all 232,796 pixels outside the marked area matched the input.</p><a class="text-link" href="https://www.loc.gov/resource/ppmsca.12883/">Source photograph · Dorothea Lange, Migrant Mother, 1936 · Library of Congress <span aria-hidden="true">↗</span></a></div>
+      <details class="aether-photo-finish">
+        <summary>View colorization and 2× upscaling</summary>
+        <figure><img src="/eixorn/assets/aether-case/finished.webp" width="890" height="1080" loading="lazy" decoding="async" alt="Photograph colorized and enlarged to twice its original dimensions in Aether"><figcaption>After repairing the tear, Aether estimated and applied color and refined detail, increasing the image from 445 × 540 px to 890 × 1,080 px.</figcaption></figure>
+      </details>
+    </div></section>
+    <section class="case-demo case-demo-aether" id="product-demo" aria-label="Experience and verification" tabindex="-1"><div class="wrap"><figure class="compare-figure" aria-labelledby="case-aether-comparison-title" data-comparison>
       <div class="compare-toolbar">
         <h3 class="compare-title" id="case-aether-comparison-title">Façade restoration before and after</h3>
         <div class="compare-mode" role="group" aria-label="Comparison view" hidden>
