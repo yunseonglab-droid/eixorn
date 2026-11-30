@@ -127,6 +127,30 @@ document.querySelectorAll('[data-print]').forEach(button => {
   button.addEventListener('click', () => window.print());
 });
 
+const profileViewer = document.querySelector('[data-profile-viewer]');
+if (profileViewer?.showModal) {
+  const title = profileViewer.querySelector('[data-profile-viewer-title]');
+  const media = profileViewer.querySelector('[data-profile-viewer-image]');
+  let opener;
+  document.querySelectorAll('[data-profile-image]').forEach(link => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const image = link.querySelector('img').cloneNode();
+      image.loading = 'eager';
+      title.textContent = link.closest('.profile-milestone').querySelector('h4').textContent;
+      media.replaceChildren(image);
+      opener = link;
+      profileViewer.showModal();
+    });
+  });
+  profileViewer.addEventListener('close', () => {
+    media.replaceChildren();
+    opener?.focus({preventScroll: true});
+  });
+}
+
 const introVideo = document.querySelector('[data-intro-video]');
 if (introVideo) {
   let startDeadline;
