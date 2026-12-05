@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8ebe3">
+  <title>엄윤성 · 엑소론</title>
+  <meta name="description" content="엑소론 엄윤성입니다. 사진과 전시에서 출발해 창작에 쓰이는 도구를 만들고 있어요.">
+  <link rel="canonical" href="https://yunseonglab-droid.github.io/eixorn/card/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="엑소론">
+  <meta property="og:title" content="엄윤성 · 엑소론">
+  <meta property="og:description" content="엑소론 엄윤성입니다. 사진과 전시에서 출발해 창작에 쓰이는 도구를 만들고 있어요.">
+  <meta property="og:url" content="https://yunseonglab-droid.github.io/eixorn/card/">
+  <meta property="og:image" content="https://yunseonglab-droid.github.io/eixorn/assets/eixorn-share-ko.png">
+  <meta property="og:image:alt" content="EIXORN 워드마크">
+  <link rel="icon" href="../assets/eixorn-favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts/pretendardvariable-dynamic-subset.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #e8ebe3;
+      --ink: #171a17;
+      --muted: #464e45;
+      --rule: #c5cbc1;
+      --light: #f4f4f0;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    p, h1 { margin: 0; }
+    button { font: inherit; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+    .page {
+      display: grid;
+      align-content: center;
+      min-height: 100svh;
+      padding: clamp(1rem, 5vw, 4rem);
+    }
+    .card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      width: min(100%, 67rem);
+      margin-inline: auto;
+    }
+    .brand {
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: clamp(.85rem, 3vw, 1.85rem);
+      min-height: 22rem;
+      padding: clamp(1.75rem, 6vw, 4.75rem);
+      border-radius: clamp(1.2rem, 3vw, 1.9rem);
+      background: radial-gradient(ellipse at 50% 41%, #242923 0%, #151715 40%, #101110 75%);
+      color: var(--light);
+      text-decoration: none;
+    }
+    .brand-symbol { display: block; width: clamp(4rem, 9vw, 7.25rem); }
+    .brand-symbol svg, .brand-mark { display: block; width: 100%; height: auto; }
+    .brand-mark { width: clamp(8.75rem, 53%, 14rem); }
+    .info {
+      display: grid;
+      align-content: center;
+      padding: clamp(1.85rem, 5vw, 4.5rem);
+    }
+    .name {
+      font-size: clamp(2.35rem, 4.9vw, 4.85rem);
+      line-height: 1.075;
+      letter-spacing: -.05em;
+      font-weight: 660;
+      word-break: keep-all;
+    }
+    .name span { display: block; }
+    .role {
+      margin-top: 1.15rem;
+      color: var(--muted);
+      font-size: clamp(.92rem, 1.4vw, 1.08rem);
+      line-height: 1.45;
+    }
+    .intro {
+      max-width: 23ch;
+      margin-top: clamp(1rem, 2.5vw, 1.8rem);
+      font-size: clamp(1rem, 1.55vw, 1.2rem);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    .email {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .25rem .75rem;
+      align-items: center;
+      width: min(100%, 22rem);
+      margin-top: clamp(1.25rem, 3vw, 2.1rem);
+      padding: .84rem 1.15rem;
+      border-radius: 1rem;
+      background: var(--ink);
+      color: var(--light);
+      text-decoration: none;
+      transition: background-color .2s ease;
+    }
+    .email:hover { background: #343e34; }
+    .email:focus-visible { outline-color: var(--ink); }
+    .email-label { font-size: 1.04rem; font-weight: 650; }
+    .email-address { grid-column: 1; font-size: .88rem; color: #d1d7cc; overflow-wrap: anywhere; }
+    .email-arrow { grid-row: 1 / 3; grid-column: 2; font-size: 1.3rem; }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0 1.15rem;
+      width: min(100%, 22rem);
+      margin-top: 1.25rem;
+      padding-top: .32rem;
+      border-top: 1px solid var(--rule);
+    }
+    .link {
+      display: inline-flex;
+      align-items: center;
+      gap: .28rem;
+      min-height: 2.75rem;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: .92rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+    .copy-status { color: var(--muted); font-size: .83rem; line-height: 1.5; }
+    @media (prefers-reduced-motion: no-preference) {
+      .brand-symbol path { animation: join-mark .95s cubic-bezier(.22, .79, .27, 1) both; }
+      .brand-symbol path:first-of-type { --start-x: -11px; --start-y: -10px; }
+      .brand-symbol path:last-of-type { --start-x: 11px; --start-y: 10px; }
+      .brand-mark { animation: show-wordmark .72s .42s cubic-bezier(.22, .79, .27, 1) both; }
+      @keyframes join-mark {
+        from { opacity: .42; transform: translate(var(--start-x), var(--start-y)); }
+        to { opacity: 1; transform: translate(0, 0); }
+      }
+      @keyframes show-wordmark {
+        from { opacity: 0; transform: translateY(.35rem); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+    @media (max-width: 44rem) {
+      .page { align-content: start; padding: 1rem; }
+      .card { grid-template-columns: minmax(0, 1fr); width: min(100%, 31rem); }
+      .brand { min-height: clamp(10.75rem, 31svh, 15.5rem); padding: 1.5rem; }
+      .info { padding: 1.65rem clamp(.5rem, 2.5vw, 1rem) .5rem; }
+      .name { font-size: clamp(2.3rem, 8.2vw, 3.25rem); letter-spacing: -.042em; }
+      .role { margin-top: .7rem; }
+      .email, .links { width: 100%; }
+      .links { margin-top: .8rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <article class="card" aria-labelledby="card-title">
+      <a class="brand" href="../" aria-label="엑소론 홈페이지">
+        <span class="brand-symbol" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">EIXORN</title>
+  <g fill="#F4F4F0">
+    <path d="M22 43L48 23H108L94 37H54L37 50V64L22 76Z"/>
+    <path d="M45 69L63 55H94L80 69H68L59 76V91H107L92 105H30L45 93Z"/>
+  </g>
+</svg></span>
+        <img class="brand-mark" src="../assets/eixorn-wordmark.svg" width="607" height="98" alt="">
+      </a>
+      <div class="info">
+        <h1 class="name" id="card-title"><span>안녕하세요,</span> <span>엄윤성입니다.</span></h1>
+        <p class="role"><span lang="en">Yunseong Um</span> · 엑소론 대표</p>
+        <p class="intro">사진과 전시에서 출발해 창작에 쓰이는 도구를 만들고 있어요.</p>
+        <a class="email" href="mailto:rem404@naver.com?subject=%EC%97%91%EC%86%8C%EB%A1%A0%20%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98">
+          <span class="email-label">이메일로 문의하기</span>
+          <span class="email-address">rem404@naver.com</span>
+          <span class="email-arrow" aria-hidden="true">↗</span>
+        </a>
+        <div class="links">
+          <a class="link" href="../profile/">제가 만든 것들 <span aria-hidden="true">↗</span></a>
+          <button class="link" type="button" data-copy-card hidden>명함 링크 복사</button>
+        </div>
+        <p class="copy-status" role="status" data-copy-status></p>
+      </div>
+    </article>
+  </main>
+  <script>
+    const copyButton = document.querySelector('[data-copy-card]');
+    const copyStatus = document.querySelector('[data-copy-status]');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      copyButton.hidden = false;
+      copyButton.addEventListener('click', async () => {
+        copyStatus.textContent = '';
+        try {
+          await navigator.clipboard.writeText(document.querySelector('link[rel="canonical"]').href);
+          copyStatus.textContent = '명함 링크를 복사했어요.';
+        } catch {
+          copyStatus.textContent = '주소창에서 명함 링크를 복사할 수 있어요.';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
