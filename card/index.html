@@ -120,10 +120,15 @@
     .copy-status { font-size: .85rem; color: var(--muted); text-align: end; }
 
     @media (max-width: 42rem) {
-      .card { max-width: 28rem; }
+      .card {
+        max-width: 28rem;
+        align-self: start;
+        padding-block: clamp(3.25rem, 9svh, 4.75rem) 2.5rem;
+      }
       .meta { grid-template-columns: 1fr; }
       .intro { max-width: 25ch; }
       .role, .intro { font-size: 1rem; }
+      .contact { margin-top: clamp(1.7rem, 4.25svh, 2.4rem); }
     }
     @media (prefers-reduced-motion: no-preference) {
       .opening {
