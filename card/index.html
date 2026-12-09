@@ -73,15 +73,35 @@
       .reveal svg { animation: pull .98s cubic-bezier(.72,0,.19,1) both; }
       .reveal path { animation: unfold .8s ease-out both; }
       .reveal path:nth-child(even) { animation-delay:.09s; }
-      main { animation: settle .55s .32s ease-out backwards; }
+      .reveal + main :is(h1,.english,.role,.mail,.qr,nav > *) {
+        animation: lift .64s cubic-bezier(.18,.8,.22,1) var(--delay) backwards;
+      }
+      h1 { --delay: .42s; }
+      .english { --delay: .54s; }
+      .role { --delay: .65s; }
+      .qr { --delay: .71s; }
+      .mail { --delay: .77s; }
+      nav > :first-child { --delay: .96s; }
+      nav > :nth-child(2) { --delay: 1.03s; }
+      nav > :last-child { --delay: 1.1s; }
+      .reveal + main nav { position:relative; border-top-color:transparent; }
+      .reveal + main nav::before {
+        content:""; position:absolute; inset:-1px 0 auto; height:1px; background:#ccc;
+        transform-origin:left; animation: rule .65s .85s cubic-bezier(.2,.74,.27,1) backwards;
+      }
+      .reveal + main :focus-visible { animation:none; }
+      @keyframes rule { from { transform:scaleX(0); } }
       @keyframes pull { from {transform:scale(1.85)} to {transform:scale(1)} }
       @keyframes unfold { from {opacity:0;transform:perspective(260px) rotateX(-80deg)} to {opacity:1;transform:none} }
-      @keyframes settle { from {opacity:0;transform:translateY(9px)} }
+      @keyframes lift {
+        from { opacity:0; transform:translateY(18px); clip-path:inset(0 0 95%); }
+        to { opacity:1; transform:translateY(0); clip-path:inset(0 0 0); }
+      }
     }
   </style>
 </head>
 <body>
-  <button class="exposure reveal" type="button" aria-label="엑소론 로고 모션 다시 보기">
+  <button class="exposure reveal" type="button" aria-label="엑소론 명함 모션 다시 보기">
     <canvas aria-hidden="true"></canvas>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 607 98" aria-hidden="true">
   <title id="title">EIXORN</title>
