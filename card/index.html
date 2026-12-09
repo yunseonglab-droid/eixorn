@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#06070b">
+  <meta name="theme-color" content="#f3f2ee">
   <title>엄윤성 · 엑소론</title>
   <meta name="description" content="엑소론 엄윤성입니다. 사진을 찍고 전시합니다. 그 과정에서 필요한 도구도 직접 만들어요.">
   <link rel="canonical" href="https://yunseonglab-droid.github.io/eixorn/card/">
@@ -18,120 +18,127 @@
   <link rel="stylesheet" href="../assets/fonts/pretendardvariable-dynamic-subset.css">
   <style>
     :root {
-      color-scheme: dark;
+      color-scheme: only light;
+      background: #ecebe7;
+      color: #1c1b19;
       font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
-      color: #f4f5f9;
-      background: #06070b;
-      --sub: #b3bac9;
-      --rule: #ffffff2e;
+      -webkit-text-size-adjust: 100%;
     }
     * { box-sizing: border-box; }
-    body,h1,p { margin: 0; }
-    body { background: radial-gradient(ellipse at 72% 45%,#151b2e 0%,#0a0c13 38%,#06070b 72%); }
-    button,a { color: inherit; font: inherit; cursor: pointer; text-decoration: none; touch-action: manipulation; }
-    button { background: none; border: 0; padding: 0; }
-    button:focus-visible,a:focus-visible,canvas:focus-visible { outline: 2px solid #adcaff; outline-offset: 4px; }
-    .page {
-      position: relative;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      width: min(88%,78rem);
-      margin: auto;
+    body, h1, p { margin: 0; }
+    body {
       min-height: 100vh;
       min-height: 100svh;
-      padding: max(1.25rem,env(safe-area-inset-top)) 0 max(1.5rem,env(safe-area-inset-bottom));
+      display: grid;
+      place-items: center;
+      padding: max(28px, env(safe-area-inset-top)) 0 max(24px, env(safe-area-inset-bottom));
+      background: linear-gradient(132deg, #f3f2ee, #e5e4df);
     }
-    header,nav,.controls,.identity,.brand,.action { display: flex; align-items: center; }
-    header,nav { justify-content: space-between; }
-    header { position: relative; z-index: 1; }
-    .brand { min-height: 46px; }
-    .brand img { width: clamp(6.5rem,10vw,8.75rem); height: auto; }
-    .controls { gap: 1.4rem; }
-    .action { min-height: 46px; gap: .55rem; font-size: .96rem; }
-    .action svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.55; }
-    .pause { width: 44px; justify-content: center; color: var(--sub); }
+    .page { width: min(44rem, 88vw); position: relative; }
+    a, button { color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+    a { text-decoration: none; }
+    button { background: transparent; padding: 0; border: 0; }
     [hidden] { display: none !important; }
-    main { display: grid; grid-template-columns: 40% 60%; align-items: center; }
-    .art { grid-area: 1/2; position: relative; width: 100%; }
-    canvas { display: block; width: 100%; height: clamp(26rem,70svh,49rem); touch-action: pan-y; cursor: grab; }
-    canvas:active { cursor: grabbing; }
-    .identity { grid-area: 1/1; flex-direction: column; align-items: start; padding: 3rem 0; }
-    h1 { font-weight: 610; font-size: clamp(4rem,7.1vw,6.6rem); line-height: 1.12; letter-spacing: -.06em; margin-left: -.045em; }
-    .role { margin-top: .85rem; display: flex; align-items: center; gap: 1rem; color: #d7deeb; font-size: 1.14rem; }
-    .role span { font-size: 1.17em; letter-spacing: -.02em; }
-    .role span + span { border-left: 1px solid #6f7481; padding-left: 1rem; line-height: 1; font-size: .92em; }
-    .intro { margin-top: 1.8rem; color: var(--sub); font-size: 1.04rem; line-height: 1.65; word-break: keep-all; }
-    .mail { display: inline-flex; flex-direction: column; gap: .38rem; margin-top: clamp(2rem,6vh,4.5rem); }
-    .mail small { font-size: .9rem; color: var(--sub); }
-    .mail strong { font-size: clamp(1.35rem,2.1vw,1.95rem); font-weight: 460; letter-spacing: -.025em; }
-    .mail:hover strong, .action:hover { color: #b3cdff; }
-    nav { border-top: 1px solid var(--rule); padding-top: .75rem; }
-    nav .action { font-size: 1rem; }
-    .status { position: absolute; bottom: 5.7rem; right: 0; font-size: .9rem; color: #c9d9ff; }
-    dialog { width: min(85vw,21rem); padding: 1.6rem; border: 0; border-radius: 6px; background: #fff; color: #090a0d; text-align: center; }
-    dialog::backdrop { background: #02040ac9; backdrop-filter: blur(12px); }
-    dialog svg { width: 100%; display: block; }
-    dialog p { font-size: 1.15rem; font-weight: 620; }
-    dialog button { min-height: 44px; width: 100%; border-top: 1px solid #d9dce2; }
-    @media(max-width: 740px) {
-      body { background: radial-gradient(ellipse 80% 44% at 53% 32%,#18233b,#0a0c13 62%,#06070b); }
-      .page { width: calc(100% - 2.75rem); padding-block: max(.75rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-bottom)); }
-      main { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
-      .controls { gap: .65rem; }
-      .art { grid-area: 1/1; align-self: stretch; }
-      canvas { position: absolute; width: 100%; height: 100%; }
-      .art { min-height: clamp(14rem,37svh,26rem); }
-      .identity { grid-area: 2/1; padding: 1rem 0 1.65rem; }
-      h1 { font-size: clamp(3rem,14vw,4.2rem); }
-      .role { font-size: 1rem; margin-top: .52rem; gap: .8rem; }
-      .role span + span { padding-left: .8rem; }
-      .intro { font-size: 1rem; line-height: 1.5; margin-top: 1rem; }
-      .mail { margin-top: 1.35rem; gap: .2rem; }
-      nav { padding-top: .42rem; }
-      nav .action { gap: .35rem; font-size: .9rem; }
-      nav .action svg { width: 16px; height: 16px; }
-      .status { bottom: 4.8rem; }
+    :focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+    main {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      aspect-ratio: 1.78;
+      padding: clamp(2rem,5vw,3rem);
+      background: linear-gradient(112deg,#fffefa,#f6f5f0);
+      box-shadow: 0 1px 2px #3e382b1a, 0 7px 14px -8px #3e382b26, 0 24px 50px -22px #3e382b33;
     }
-    @media(max-width:370px) { nav .action svg { display:none; } }
-    @media(prefers-reduced-motion:no-preference) {
-      .identity > *, nav { animation: rise .65s cubic-bezier(.2,.75,.2,1) backwards; }
-      .role { animation-delay: .08s; }
-      .intro { animation-delay: .14s; }
-      .mail { animation-delay: .2s; }
-      nav { animation-delay: .25s; }
-      @keyframes rise { from { opacity:0; transform:translateY(14px); } }
+    main::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .055;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='164' height='164'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23paper)' d='M0 0h164v164H0z'/%3E%3C/svg%3E");
+    }
+    .brand { display: flex; align-items: center; width: fit-content; min-height: 44px; margin-top: -12px; }
+    .brand img { width: clamp(6.7rem,16vw,8.25rem); height: auto; filter: brightness(.105); }
+    .imprint {
+      position: absolute;
+      z-index: -1;
+      width: 36%;
+      top: 50%;
+      right: 6%;
+      transform: translateY(-50%);
+      overflow: visible;
+      filter: drop-shadow(-1px -1px 1px #b5b1a999) drop-shadow(1.5px 1.5px 1px white);
+    }
+    .identity { margin: 2.3rem 0 1.55rem; }
+    h1 { font-size: clamp(2rem,4.4vw,2.8rem); letter-spacing: -.042em; font-weight: 550; line-height: 1.18; }
+    .english { font-family: Baskerville, "Times New Roman", serif; font-size: 1.32rem; letter-spacing: -.015em; margin-top: .36rem; }
+    .role { color: #625f59; font-size: .93rem; margin-top: 1.05rem; letter-spacing: -.015em; }
+    .bottom, nav { display: flex; align-items: center; justify-content: space-between; }
+    .bottom { margin-bottom: -11px; }
+    .mail, .qr, nav > * { display: inline-flex; align-items: center; min-height: 44px; }
+    .mail { letter-spacing: -.012em; font-size: 1.04rem; }
+    .qr { justify-content: center; width: 44px; margin-right: -11px; }
+    .qr svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.65; }
+    nav { margin-top: 1.12rem; color: #514e49; font-size: .95rem; letter-spacing: -.015em; }
+    nav > *:hover, .mail:hover { text-decoration: underline; text-underline-offset: .26em; }
+    .status { position: absolute; top: 100%; right: 0; font-size: .87rem; color: #514e49; }
+    dialog { width: min(85vw,21rem); padding: 1.7rem; border: 0; background: white; color: #171615; text-align: center; }
+    dialog::backdrop { background: #18171066; backdrop-filter: blur(8px); }
+    dialog svg { width: 100%; display: block; }
+    dialog p { font-size: 1rem; font-weight: 540; }
+    dialog button { min-height: 44px; width: 100%; border-top: 1px solid #deddd9; }
+    @media (max-width: 600px) {
+      .page { width: min(calc(100vw - 2.5rem), 24rem); }
+      main { aspect-ratio: 3/4; padding: clamp(1.55rem,7.4vw,2rem); }
+      .imprint { width: 51%; right: 4%; top: 35%; }
+      .identity { margin: auto 0 clamp(1.6rem,5.4vh,3rem); }
+      .english { font-size: 1.18rem; }
+      .role { margin-top: .8rem; }
+      nav { font-size: .9rem; margin-top: .75rem; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .imprint path { animation: press .95s cubic-bezier(.19,.8,.23,1) backwards; }
+      .imprint path:first-of-type { --offset: -10px; }
+      .imprint path:last-of-type { --offset: 10px; }
+      @keyframes press {
+        from { opacity: 0; transform: translate(var(--offset), var(--offset)); }
+        to { opacity: 1; transform: translate(0,0); }
+      }
     }
   </style>
 </head>
 <body>
   <div class="page">
-    <header>
-      <a class="brand" href="../" aria-label="엑소론 홈페이지"><img src="../assets/eixorn-wordmark.svg" width="607" height="98" alt="EIXORN"></a>
-      <div class="controls">
-        <button id="pause" class="action pause" aria-label="모션 일시정지" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
-        </button>
-        <button id="show" class="action" aria-haspopup="dialog" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4h-3M14 18v3M21 13v2"/></svg>
-          QR 보기
-        </button>
-      </div>
-    </header>
     <main>
-      <div class="art">
-        <canvas tabindex="0" aria-label="엑소론 입체 심벌. 좌우로 드래그하거나 방향키로 돌려보세요."></canvas>
-      </div>
-      <section class="identity" aria-label="엑소론 대표">
+      <a class="brand" href="../" aria-label="엑소론 홈페이지"><img src="../assets/eixorn-wordmark.svg" width="607" height="98" alt="EIXORN"></a>
+      <svg class="imprint" viewBox="0 0 128 128" aria-hidden="true">
+        <defs>
+          <linearGradient id="relief" x1="0" y1="0" x2=".9" y2="1">
+            <stop stop-color="#e4e2dc"/>
+            <stop offset=".55" stop-color="#eeede7"/>
+            <stop offset="1" stop-color="#f8f7f2"/>
+          </linearGradient>
+        </defs>
+        <g fill="url(#relief)"><path d="M22 43L48 23H108L94 37H54L37 50V64L22 76Z"/><path d="M45 69L63 55H94L80 69H68L59 76V91H107L92 105H30L45 93Z"/></g>
+      </svg>
+      <div class="identity">
         <h1>엄윤성</h1>
-        <p class="role"><span lang="en">Yunseong Um</span><span>엑소론 대표</span></p>
-        <p class="intro">사진을 찍고 전시합니다.<br>그 과정에서 필요한 도구도 직접 만들어요.</p>
-        <a class="mail" href="mailto:rem404@naver.com?subject=%EC%97%91%EC%86%8C%EB%A1%A0%20%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98"><small>협업 문의</small><strong>rem404@naver.com</strong></a>
-      </section>
+        <p class="english" lang="en">Yunseong Um</p>
+        <p class="role">엑소론 대표</p>
+      </div>
+      <div class="bottom">
+        <a class="mail" aria-label="협업 문의 rem404@naver.com" href="mailto:rem404@naver.com?subject=%EC%97%91%EC%86%8C%EB%A1%A0%20%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98">rem404@naver.com</a>
+        <button id="show" class="qr" aria-haspopup="dialog" aria-label="명함 QR 보기" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4h-3M14 18v3M21 13v2"/></svg>
+        </button>
+      </div>
     </main>
     <nav aria-label="명함 메뉴">
-      <a class="action" href="../profile/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3zM3 11h18"/></svg>작업 기록</a>
-      <a class="action" href="data:text/vcard;charset=utf-8,BEGIN%3AVCARD%0D%0AVERSION%3A3.0%0D%0AN%3A%EC%97%84%3B%EC%9C%A4%EC%84%B1%3B%3B%3B%0D%0AFN%3A%EC%97%84%EC%9C%A4%EC%84%B1%0D%0AORG%3AEIXORN%0D%0ATITLE%3A%EB%8C%80%ED%91%9C%0D%0AEMAIL%3BTYPE%3DWORK%3Arem404%40naver.com%0D%0AURL%3Ahttps%3A%2F%2Fyunseonglab-droid.github.io%2Feixorn%2Fcard%2F%0D%0AEND%3AVCARD%0D%0A" download="EIXORN-Yunseong-Um.vcf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1M19 6v8m-4-4h8"/></svg>연락처 저장</a>
-      <button class="action" id="copy" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>명함 링크 복사</button>
+      <a href="../profile/">작업 기록</a>
+      <a href="data:text/vcard;charset=utf-8,BEGIN%3AVCARD%0D%0AVERSION%3A3.0%0D%0AN%3A%EC%97%84%3B%EC%9C%A4%EC%84%B1%3B%3B%3B%0D%0AFN%3A%EC%97%84%EC%9C%A4%EC%84%B1%0D%0AORG%3AEIXORN%0D%0ATITLE%3A%EB%8C%80%ED%91%9C%0D%0AEMAIL%3BTYPE%3DWORK%3Arem404%40naver.com%0D%0AURL%3Ahttps%3A%2F%2Fyunseonglab-droid.github.io%2Feixorn%2Fcard%2F%0D%0AEND%3AVCARD%0D%0A" download="EIXORN-Yunseong-Um.vcf">연락처 저장</a>
+      <button id="copy" hidden>명함 링크 복사</button>
     </nav>
     <p class="status" role="status"></p>
   </div>
@@ -160,162 +167,6 @@
         window.prompt('명함 주소를 복사하세요.', link);
       }
     };
-
-    const canvas = document.querySelector('canvas');
-    const ctx = canvas.getContext('2d');
-    const shapes = ["M22 43L48 23H108L94 37H54L37 50V64L22 76Z","M45 69L63 55H94L80 69H68L59 76V91H107L92 105H30L45 93Z"].map(d => new Path2D(d));
-    const pause = document.getElementById('pause');
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const tau = 2 * Math.PI;
-    let w, h, size, density, frame, last;
-    let running = !motion.matches;
-    let time = running ? 0 : 2;
-    let target = 0, angle = 0, drag = null;
-
-    function resize() {
-      w = canvas.clientWidth;
-      h = canvas.clientHeight;
-      size = Math.min(w, h);
-      density = Math.min(2, devicePixelRatio || 1);
-      canvas.width = Math.round(w * density);
-      canvas.height = Math.round(h * density);
-      draw();
-    }
-
-    // Each cross-section of the metal follows the original two paths.
-    function draw() {
-      if (!size) return;
-      ctx.setTransform(density, 0, 0, density, w * density / 2, h * density / 2);
-      ctx.clearRect(-w / 2, -h / 2, w, h);
-      const scale = size / 135;
-      ctx.scale(scale, scale);
-      const settle = Math.pow(Math.max(0, 1 - time / 1.45), 3);
-      const yaw = -.41 + Math.sin(time * .64) * .28 + angle + settle * 1.97;
-      const pitch = -.22 + Math.cos(time * .79) * .11;
-      const cx = Math.cos(yaw), sx = Math.sin(yaw);
-      const cy = Math.cos(pitch), sy = Math.sin(pitch);
-      const spread = 1 + settle * 4 + Math.pow(Math.max(0, Math.sin(time * .87 - 1.85)), 6) * .62;
-      const light = Math.sin(time * 1.13 + angle) * 42;
-      const glow = ctx.createRadialGradient(light * .5, -6, 0, 0, 0, 68);
-      glow.addColorStop(0, '#759dff36');
-      glow.addColorStop(1, '#3457b000');
-      ctx.fillStyle = glow;
-      ctx.fillRect(-70,-70,140,140);
-
-      // A thin, foreshortened orbit passes behind and in front of the mark.
-      function orbit(front) {
-        ctx.save();
-        ctx.rotate(-.43 + .13 * Math.sin(time * .46));
-        const start = front ? 0 : Math.PI;
-        const orbitWidth = Math.min(76, w / scale * .52);
-        const orbitHeight = 19 + 6 * Math.sin(time * .51);
-        ctx.beginPath();
-        ctx.ellipse(0,0,orbitWidth,orbitHeight,0,start,start+Math.PI);
-        ctx.strokeStyle = front ? '#b6d7ff72' : '#aec6ff4a';
-        ctx.lineWidth = .17;
-        ctx.stroke();
-        for (let i = 0; i < 62; i++) {
-          const a = (time * .92 + i * 2.39996) % tau;
-          if ((a < Math.PI) !== front) continue;
-          const x = orbitWidth * Math.cos(a);
-          const y = orbitHeight * Math.sin(a);
-          ctx.fillStyle = i === 0 ? '#f3fcff' : '#a9cdffa0';
-          ctx.beginPath();
-          ctx.arc(x,y,i === 0 ? .88 : .17,0,tau);
-          ctx.fill();
-          if (i === 0) {
-            const flare = ctx.createRadialGradient(x,y,0,x,y,5);
-            flare.addColorStop(0,'#91c9ffad');
-            flare.addColorStop(1,'#6a9fff00');
-            ctx.fillStyle = flare;
-            ctx.fillRect(x-5,y-5,10,10);
-          }
-        }
-        ctx.restore();
-      }
-      orbit(false);
-      ctx.save();
-      ctx.rotate(-.09 + .055 * Math.sin(.9*time) + .4*settle);
-      for (let layer=0; layer<=30; layer++) {
-        const depth = (layer-15) * .64 * spread * (cx < 0 ? -1 : 1);
-        ctx.save();
-        ctx.transform(cx, sx*sy, 0, cy, depth*sx, -depth*cx*sy);
-        ctx.translate(-65,-64);
-        const face = layer === 30;
-        const stripe = layer % 3 === 0;
-        const metal = ctx.createLinearGradient(16,18+light,92,114+light);
-        const palette = face
-          ? ['#7384ab','#e7f3ff','#ffffff','#9faeca','#526486','#b2c8ec','#effaff','#7383a5']
-          : ['#111a31','#9daec6','#33476e','#0a0e20','#6479a7','#e0edff','#394d8c','#11182c'];
-        palette.forEach((color,index) => metal.addColorStop(index / 7, color));
-        ctx.fillStyle = metal;
-        ctx.strokeStyle = face ? '#f1faff' : stripe ? '#b9d7ffb8' : '#101931bd';
-        ctx.lineWidth = face ? .39 : .2;
-        shapes.forEach((path,index) => {
-          ctx.save();
-          const offset = (index ? 1 : -1) * settle;
-          ctx.translate(14*offset, 27*offset);
-          ctx.fill(path);
-          ctx.stroke(path);
-          ctx.restore();
-        });
-        ctx.restore();
-      }
-      ctx.restore();
-      orbit(true);
-    }
-
-    function tick(now) {
-      const dt = Math.min(.05,(now-last)/1000);
-      last = now;
-      time += dt;
-      angle += (target-angle) * (1-Math.exp(-dt*10));
-      draw();
-      frame = requestAnimationFrame(tick);
-    }
-    function play() {
-      cancelAnimationFrame(frame);
-      pause.hidden = false;
-      pause.setAttribute('aria-label',running ? '모션 일시정지' : '모션 재생');
-      pause.querySelector('path').setAttribute('d',running ? 'M8 5v14M16 5v14' : 'M7 4l12 8-12 8z');
-      if (running && !document.hidden && !dialog.open) {
-        last = performance.now();
-        frame = requestAnimationFrame(tick);
-      }
-    }
-    pause.onclick = () => { running = !running; play(); };
-    document.addEventListener('visibilitychange',play);
-    dialog.addEventListener('close',play);
-    show.addEventListener('click',play);
-    motion.addEventListener('change', () => {
-      running = !motion.matches;
-      if (!running) time = Math.max(time, 1.5);
-      draw();
-      play();
-    });
-    function rotate(delta) {
-      target += delta;
-      if (!running) { angle = target; draw(); }
-    }
-    canvas.onpointerdown = event => {
-      canvas.setPointerCapture(event.pointerId);
-      drag = event.clientX;
-    };
-    canvas.onpointermove = event => {
-      if (drag === null) return;
-      rotate((event.clientX - drag) / size * tau);
-      drag = event.clientX;
-    };
-    canvas.onlostpointercapture = () => { drag = null; };
-    canvas.onkeydown = event => {
-      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-        event.preventDefault();
-        rotate(event.key === 'ArrowRight' ? .25 : -.25);
-      }
-    };
-    new ResizeObserver(resize).observe(canvas);
-    resize();
-    play();
   </script>
 </body>
 </html>
