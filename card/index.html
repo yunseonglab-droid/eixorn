@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090909">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#06070b">
   <title>엄윤성 · 엑소론</title>
   <meta name="description" content="엑소론 엄윤성입니다. 사진을 찍고 전시합니다. 그 과정에서 필요한 도구도 직접 만들어요.">
   <link rel="canonical" href="https://yunseonglab-droid.github.io/eixorn/card/">
@@ -19,218 +19,303 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #090909;
-      --text: #f4f4f4;
-      --muted: #c3c3c3;
-      --faint: #a1a1a1;
-      --hairline: #2c2c2c;
-      --gutter: clamp(1.25rem, 6.35vw, 7rem);
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-synthesis: none;
-      line-height: 1.55;
-      background: var(--bg);
-      color: var(--text);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #f4f5f9;
+      background: #06070b;
+      --sub: #b3bac9;
+      --rule: #ffffff2e;
     }
-    *, *::before, *::after { box-sizing: border-box; }
-    body, h1, p { margin: 0; }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
+    * { box-sizing: border-box; }
+    body,h1,p { margin: 0; }
+    body { background: radial-gradient(ellipse at 72% 45%,#151b2e 0%,#0a0c13 38%,#06070b 72%); }
+    button,a { color: inherit; font: inherit; cursor: pointer; text-decoration: none; touch-action: manipulation; }
+    button { background: none; border: 0; padding: 0; }
+    button:focus-visible,a:focus-visible,canvas:focus-visible { outline: 2px solid #adcaff; outline-offset: 4px; }
+    .page {
+      position: relative;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      width: min(88%,78rem);
+      margin: auto;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: max(1.25rem,env(safe-area-inset-top)) 0 max(1.5rem,env(safe-area-inset-bottom));
+    }
+    header,nav,.controls,.identity,.brand,.action { display: flex; align-items: center; }
+    header,nav { justify-content: space-between; }
+    header { position: relative; z-index: 1; }
+    .brand { min-height: 46px; }
+    .brand img { width: clamp(6.5rem,10vw,8.75rem); height: auto; }
+    .controls { gap: 1.4rem; }
+    .action { min-height: 46px; gap: .55rem; font-size: .96rem; }
+    .action svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.55; }
+    .pause { width: 44px; justify-content: center; color: var(--sub); }
     [hidden] { display: none !important; }
-    :focus-visible { outline: 1px solid var(--text); outline-offset: 5px; }
-
-    .opening { display: none; }
-    .page { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; }
-    .header { border-bottom: 1px solid var(--hairline); }
-    .header-inner {
-      display: flex;
-      align-items: center;
-      width: min(100% - 2 * var(--gutter), 90rem);
-      margin-inline: auto;
-      min-height: 4.1875rem;
+    main { display: grid; grid-template-columns: 40% 60%; align-items: center; }
+    .art { grid-area: 1/2; position: relative; width: 100%; }
+    canvas { display: block; width: 100%; height: clamp(26rem,70svh,49rem); touch-action: pan-y; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    .identity { grid-area: 1/1; flex-direction: column; align-items: start; padding: 3rem 0; }
+    h1 { font-weight: 610; font-size: clamp(4rem,7.1vw,6.6rem); line-height: 1.12; letter-spacing: -.06em; margin-left: -.045em; }
+    .role { margin-top: .85rem; display: flex; align-items: center; gap: 1rem; color: #d7deeb; font-size: 1.14rem; }
+    .role span { font-size: 1.17em; letter-spacing: -.02em; }
+    .role span + span { border-left: 1px solid #6f7481; padding-left: 1rem; line-height: 1; font-size: .92em; }
+    .intro { margin-top: 1.8rem; color: var(--sub); font-size: 1.04rem; line-height: 1.65; word-break: keep-all; }
+    .mail { display: inline-flex; flex-direction: column; gap: .38rem; margin-top: clamp(2rem,6vh,4.5rem); }
+    .mail small { font-size: .9rem; color: var(--sub); }
+    .mail strong { font-size: clamp(1.35rem,2.1vw,1.95rem); font-weight: 460; letter-spacing: -.025em; }
+    .mail:hover strong, .action:hover { color: #b3cdff; }
+    nav { border-top: 1px solid var(--rule); padding-top: .75rem; }
+    nav .action { font-size: 1rem; }
+    .status { position: absolute; bottom: 5.7rem; right: 0; font-size: .9rem; color: #c9d9ff; }
+    dialog { width: min(85vw,21rem); padding: 1.6rem; border: 0; border-radius: 6px; background: #fff; color: #090a0d; text-align: center; }
+    dialog::backdrop { background: #02040ac9; backdrop-filter: blur(12px); }
+    dialog svg { width: 100%; display: block; }
+    dialog p { font-size: 1.15rem; font-weight: 620; }
+    dialog button { min-height: 44px; width: 100%; border-top: 1px solid #d9dce2; }
+    @media(max-width: 740px) {
+      body { background: radial-gradient(ellipse 80% 44% at 53% 32%,#18233b,#0a0c13 62%,#06070b); }
+      .page { width: calc(100% - 2.75rem); padding-block: max(.75rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-bottom)); }
+      main { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+      .controls { gap: .65rem; }
+      .art { grid-area: 1/1; align-self: stretch; }
+      canvas { position: absolute; width: 100%; height: 100%; }
+      .art { min-height: clamp(14rem,37svh,26rem); }
+      .identity { grid-area: 2/1; padding: 1rem 0 1.65rem; }
+      h1 { font-size: clamp(3rem,14vw,4.2rem); }
+      .role { font-size: 1rem; margin-top: .52rem; gap: .8rem; }
+      .role span + span { padding-left: .8rem; }
+      .intro { font-size: 1rem; line-height: 1.5; margin-top: 1rem; }
+      .mail { margin-top: 1.35rem; gap: .2rem; }
+      nav { padding-top: .42rem; }
+      nav .action { gap: .35rem; font-size: .9rem; }
+      nav .action svg { width: 16px; height: 16px; }
+      .status { bottom: 4.8rem; }
     }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      min-height: 2.75rem;
-    }
-    .brand-mark { display: block; width: clamp(5.35rem, 8vw, 7rem); height: auto; }
-
-    .card {
-      width: min(100% - 2 * var(--gutter), 54rem);
-      margin-inline: auto;
-      align-self: center;
-      padding-block: clamp(3rem, 9svh, 6rem);
-    }
-    .name {
-      font-size: clamp(3.75rem, 9vw, 7.2rem);
-      font-weight: 620;
-      letter-spacing: -.027em;
-      line-height: .98;
-    }
-    .meta {
-      display: grid;
-      grid-template-columns: 1fr minmax(0, 23rem);
-      gap: .8rem 2rem;
-      align-items: start;
-      margin-top: clamp(1.05rem, 2.5vw, 1.55rem);
-    }
-    .role, .intro { font-size: 1.06rem; }
-    .role { color: var(--muted); }
-    .intro { color: var(--muted); word-break: keep-all; text-wrap: pretty; }
-
-    .contact { margin-top: clamp(2.5rem, 7svh, 4.5rem); }
-    .email {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 1rem;
-      padding-block: clamp(1rem, 2.2vw, 1.35rem);
-      border-block: 1px solid var(--hairline);
-    }
-    .email-label { display: block; font-size: .85rem; color: var(--faint); }
-    .email-address {
-      display: block;
-      margin-top: .16rem;
-      font-size: clamp(1.06rem, 2vw, 1.4rem);
-      font-weight: 510;
-      overflow-wrap: anywhere;
-    }
-    .email-arrow { color: var(--muted); font-size: 1.35rem; padding-inline-end: .2rem; }
-    .email:hover .email-address, .link:hover { text-decoration: underline; text-underline-offset: .24em; }
-
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 1.4rem;
-      justify-content: space-between;
-      margin-top: .4rem;
-    }
-    .link {
-      display: inline-flex;
-      align-items: center;
-      gap: .32rem;
-      min-height: 2.75rem;
-      padding: 0;
-      border: 0;
-      color: var(--muted);
-      background: transparent;
-      font-size: .94rem;
-      cursor: pointer;
-    }
-    .copy-status { font-size: .85rem; color: var(--muted); text-align: end; }
-
-    @media (max-width: 42rem) {
-      .card {
-        max-width: 28rem;
-        align-self: start;
-        padding-block: clamp(3.25rem, 9svh, 4.75rem) 2.5rem;
-      }
-      .meta { grid-template-columns: 1fr; }
-      .intro { max-width: 25ch; }
-      .role, .intro { font-size: 1rem; }
-      .contact { margin-top: clamp(1.7rem, 4.25svh, 2.4rem); }
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .opening {
-        display: grid;
-        position: fixed;
-        inset: 0;
-        z-index: 1;
-        place-content: center;
-        justify-items: center;
-        gap: clamp(.8rem, 2.5svh, 1.5rem);
-        background: var(--bg);
-        pointer-events: none;
-        animation: close-opening .32s 1.15s ease both;
-      }
-      .opening-symbol { width: clamp(5rem, 12vw, 9rem); }
-      .opening-wordmark { width: clamp(9rem, 23vw, 16rem); }
-      .opening svg { display: block; width: 100%; height: auto; }
-      .opening-symbol path { animation: join-mark .8s cubic-bezier(.22, .79, .27, 1) both; }
-      .opening-symbol path:first-of-type { --start-x: -14px; --start-y: -11px; }
-      .opening-symbol path:last-of-type { --start-x: 14px; --start-y: 11px; }
-      .opening-wordmark { animation: show-wordmark .54s .22s cubic-bezier(.22, .79, .27, 1) both; }
-      .page { animation: reveal-card .42s 1.29s ease both; }
-      @keyframes join-mark {
-        from { opacity: .55; transform: translate(var(--start-x), var(--start-y)); }
-        to { opacity: 1; transform: translate(0, 0); }
-      }
-      @keyframes show-wordmark {
-        from { opacity: 0; transform: translateY(.35rem); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-      @keyframes close-opening {
-        from { opacity: 1; }
-        to { opacity: 0; visibility: hidden; }
-      }
-      @keyframes reveal-card {
-        from { opacity: 0; visibility: hidden; }
-        to { opacity: 1; visibility: visible; }
-      }
+    @media(max-width:370px) { nav .action svg { display:none; } }
+    @media(prefers-reduced-motion:no-preference) {
+      .identity > *, nav { animation: rise .65s cubic-bezier(.2,.75,.2,1) backwards; }
+      .role { animation-delay: .08s; }
+      .intro { animation-delay: .14s; }
+      .mail { animation-delay: .2s; }
+      nav { animation-delay: .25s; }
+      @keyframes rise { from { opacity:0; transform:translateY(14px); } }
     }
   </style>
 </head>
 <body>
-  <div class="opening" aria-hidden="true">
-    <span class="opening-symbol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" focusable="false">
-  <g fill="#F4F4F0">
-    <path d="M22 43L48 23H108L94 37H54L37 50V64L22 76Z"/>
-    <path d="M45 69L63 55H94L80 69H68L59 76V91H107L92 105H30L45 93Z"/>
-  </g>
-</svg></span>
-    <span class="opening-wordmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 607 98" focusable="false">
-  <g fill="#F4F4F0">
-    <path data-letter="e" d="M0 0H84L69 14H15V40H65V54H15V82H84L69 96H0Z"/>
-    <path data-letter="i" d="M111 0H126V96H111Z"/>
-    <path data-letter="x" d="M153 0H172L249 96H230ZM227 0H246L212 43L202 31ZM189 55L199 67L175 96H156Z"/>
-    <path data-letter="o" d="M323 0C354 0 375 19 375 48C375 77 354 98 323 98C292 98 271 77 271 48C271 19 292 0 323 0ZM323 14C301 14 287 28 287 48C287 69 301 84 323 84C345 84 359 69 359 48C359 28 345 14 323 14Z"/>
-    <path data-letter="r" d="M400 0H451C476 0 492 11 492 31C492 47 481 57 465 61L495 96H476L448 63H415V96H400ZM415 14V49H449C466 49 477 43 477 31C477 20 466 14 449 14Z"/>
-    <path data-letter="n" d="M517 96V0H532L593 72V0H607V96H592L531 24V96Z"/>
-  </g>
-</svg></span>
-  </div>
   <div class="page">
-    <header class="header">
-      <div class="header-inner">
-        <a class="brand" href="../" aria-label="엑소론 홈페이지">
-          <img class="brand-mark" src="../assets/eixorn-wordmark.svg" width="607" height="98" alt="">
-        </a>
+    <header>
+      <a class="brand" href="../" aria-label="엑소론 홈페이지"><img src="../assets/eixorn-wordmark.svg" width="607" height="98" alt="EIXORN"></a>
+      <div class="controls">
+        <button id="pause" class="action pause" aria-label="모션 일시정지" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+        </button>
+        <button id="show" class="action" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4h-3M14 18v3M21 13v2"/></svg>
+          QR 보기
+        </button>
       </div>
     </header>
-    <main class="card" aria-labelledby="card-title">
-      <h1 class="name" id="card-title">엄윤성</h1>
-      <div class="meta">
-        <p class="role"><span lang="en">Yunseong Um</span> · 엑소론 대표</p>
-        <p class="intro">사진을 찍고 전시합니다. 그 과정에서 필요한 도구도 직접 만들어요.</p>
+    <main>
+      <div class="art">
+        <canvas tabindex="0" aria-label="엑소론 입체 심벌. 좌우로 드래그하거나 방향키로 돌려보세요."></canvas>
       </div>
-      <div class="contact">
-        <a class="email" href="mailto:rem404@naver.com?subject=%EC%97%91%EC%86%8C%EB%A1%A0%20%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98">
-          <span><span class="email-label">협업 문의</span><span class="email-address">rem404@naver.com</span></span>
-          <span class="email-arrow" aria-hidden="true">↗</span>
-        </a>
-        <div class="links">
-          <a class="link" href="../profile/">작업 기록 <span aria-hidden="true">↗</span></a>
-          <button class="link" type="button" data-copy-card hidden>명함 링크 복사</button>
-        </div>
-        <p class="copy-status" role="status" data-copy-status></p>
-      </div>
+      <section class="identity" aria-label="엑소론 대표">
+        <h1>엄윤성</h1>
+        <p class="role"><span lang="en">Yunseong Um</span><span>엑소론 대표</span></p>
+        <p class="intro">사진을 찍고 전시합니다.<br>그 과정에서 필요한 도구도 직접 만들어요.</p>
+        <a class="mail" href="mailto:rem404@naver.com?subject=%EC%97%91%EC%86%8C%EB%A1%A0%20%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98"><small>협업 문의</small><strong>rem404@naver.com</strong></a>
+      </section>
     </main>
+    <nav aria-label="명함 메뉴">
+      <a class="action" href="../profile/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3zM3 11h18"/></svg>작업 기록</a>
+      <a class="action" href="data:text/vcard;charset=utf-8,BEGIN%3AVCARD%0D%0AVERSION%3A3.0%0D%0AN%3A%EC%97%84%3B%EC%9C%A4%EC%84%B1%3B%3B%3B%0D%0AFN%3A%EC%97%84%EC%9C%A4%EC%84%B1%0D%0AORG%3AEIXORN%0D%0ATITLE%3A%EB%8C%80%ED%91%9C%0D%0AEMAIL%3BTYPE%3DWORK%3Arem404%40naver.com%0D%0AURL%3Ahttps%3A%2F%2Fyunseonglab-droid.github.io%2Feixorn%2Fcard%2F%0D%0AEND%3AVCARD%0D%0A" download="EIXORN-Yunseong-Um.vcf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1M19 6v8m-4-4h8"/></svg>연락처 저장</a>
+      <button class="action" id="copy" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>명함 링크 복사</button>
+    </nav>
+    <p class="status" role="status"></p>
   </div>
+  <dialog aria-label="엑소론 디지털 명함 QR">
+    <p>엄윤성 · EIXORN</p>
+    <svg viewBox="0 0 41 41" role="img" aria-label="명함으로 연결되는 QR 코드" shape-rendering="crispEdges"><path d="M4 4h7v1H4zM12 4h2v1H12zM15 4h1v1H15zM17 4h1v1H17zM20 4h2v1H20zM23 4h3v1H23zM27 4h1v1H27zM30 4h7v1H30zM4 5h1v1H4zM10 5h1v1H10zM12 5h1v1H12zM14 5h2v1H14zM17 5h1v1H17zM22 5h1v1H22zM24 5h1v1H24zM27 5h2v1H27zM30 5h1v1H30zM36 5h1v1H36zM4 6h1v1H4zM6 6h3v1H6zM10 6h1v1H10zM13 6h1v1H13zM15 6h1v1H15zM21 6h1v1H21zM23 6h2v1H23zM28 6h1v1H28zM30 6h1v1H30zM32 6h3v1H32zM36 6h1v1H36zM4 7h1v1H4zM6 7h3v1H6zM10 7h1v1H10zM12 7h2v1H12zM16 7h1v1H16zM18 7h3v1H18zM24 7h1v1H24zM26 7h1v1H26zM28 7h1v1H28zM30 7h1v1H30zM32 7h3v1H32zM36 7h1v1H36zM4 8h1v1H4zM6 8h3v1H6zM10 8h1v1H10zM15 8h4v1H15zM21 8h1v1H21zM24 8h3v1H24zM28 8h1v1H28zM30 8h1v1H30zM32 8h3v1H32zM36 8h1v1H36zM4 9h1v1H4zM10 9h1v1H10zM13 9h1v1H13zM15 9h1v1H15zM17 9h1v1H17zM21 9h1v1H21zM23 9h3v1H23zM28 9h1v1H28zM30 9h1v1H30zM36 9h1v1H36zM4 10h7v1H4zM12 10h1v1H12zM14 10h1v1H14zM16 10h1v1H16zM18 10h1v1H18zM20 10h1v1H20zM22 10h1v1H22zM24 10h1v1H24zM26 10h1v1H26zM28 10h1v1H28zM30 10h7v1H30zM12 11h1v1H12zM14 11h3v1H14zM18 11h1v1H18zM21 11h1v1H21zM24 11h1v1H24zM26 11h1v1H26zM4 12h1v1H4zM6 12h2v1H6zM9 12h3v1H9zM13 12h4v1H13zM18 12h1v1H18zM21 12h3v1H21zM25 12h1v1H25zM30 12h1v1H30zM33 12h1v1H33zM35 12h2v1H35zM4 13h4v1H4zM9 13h1v1H9zM13 13h1v1H13zM15 13h1v1H15zM18 13h1v1H18zM20 13h1v1H20zM22 13h4v1H22zM27 13h1v1H27zM30 13h2v1H30zM33 13h2v1H33zM36 13h1v1H36zM5 14h1v1H5zM8 14h4v1H8zM14 14h1v1H14zM18 14h1v1H18zM20 14h2v1H20zM25 14h1v1H25zM27 14h2v1H27zM31 14h3v1H31zM35 14h2v1H35zM8 15h2v1H8zM12 15h1v1H12zM14 15h1v1H14zM17 15h2v1H17zM20 15h1v1H20zM22 15h3v1H22zM26 15h2v1H26zM29 15h1v1H29zM31 15h1v1H31zM33 15h1v1H33zM35 15h2v1H35zM4 16h4v1H4zM9 16h2v1H9zM13 16h2v1H13zM16 16h1v1H16zM22 16h2v1H22zM26 16h1v1H26zM28 16h2v1H28zM32 16h2v1H32zM35 16h2v1H35zM5 17h2v1H5zM11 17h1v1H11zM13 17h5v1H13zM20 17h1v1H20zM22 17h1v1H22zM25 17h1v1H25zM28 17h1v1H28zM31 17h1v1H31zM33 17h3v1H33zM4 18h3v1H4zM10 18h3v1H10zM15 18h2v1H15zM19 18h4v1H19zM25 18h1v1H25zM28 18h1v1H28zM30 18h4v1H30zM4 19h2v1H4zM7 19h1v1H7zM9 19h1v1H9zM12 19h5v1H12zM18 19h1v1H18zM20 19h1v1H20zM23 19h3v1H23zM27 19h1v1H27zM29 19h6v1H29zM5 20h1v1H5zM8 20h1v1H8zM10 20h1v1H10zM13 20h3v1H13zM18 20h2v1H18zM22 20h5v1H22zM28 20h3v1H28zM32 20h3v1H32zM4 21h2v1H4zM8 21h2v1H8zM11 21h1v1H11zM16 21h1v1H16zM18 21h2v1H18zM21 21h1v1H21zM26 21h3v1H26zM30 21h1v1H30zM32 21h2v1H32zM35 21h2v1H35zM4 22h2v1H4zM8 22h1v1H8zM10 22h1v1H10zM14 22h2v1H14zM17 22h1v1H17zM19 22h3v1H19zM25 22h2v1H25zM28 22h5v1H28zM34 22h1v1H34zM4 23h1v1H4zM6 23h4v1H6zM12 23h1v1H12zM14 23h1v1H14zM17 23h1v1H17zM19 23h2v1H19zM23 23h2v1H23zM28 23h2v1H28zM32 23h1v1H32zM6 24h1v1H6zM9 24h4v1H9zM17 24h1v1H17zM22 24h6v1H22zM33 24h3v1H33zM4 25h3v1H4zM8 25h2v1H8zM11 25h1v1H11zM13 25h1v1H13zM15 25h3v1H15zM19 25h1v1H19zM21 25h2v1H21zM25 25h1v1H25zM27 25h4v1H27zM33 25h1v1H33zM36 25h1v1H36zM10 26h2v1H10zM13 26h4v1H13zM18 26h1v1H18zM20 26h2v1H20zM25 26h3v1H25zM31 26h1v1H31zM34 26h3v1H34zM5 27h4v1H5zM11 27h1v1H11zM13 27h1v1H13zM17 27h1v1H17zM20 27h1v1H20zM22 27h2v1H22zM27 27h2v1H27zM31 27h2v1H31zM35 27h1v1H35zM4 28h1v1H4zM7 28h2v1H7zM10 28h3v1H10zM18 28h2v1H18zM21 28h1v1H21zM26 28h7v1H26zM12 29h2v1H12zM16 29h1v1H16zM18 29h4v1H18zM23 29h1v1H23zM25 29h1v1H25zM27 29h2v1H27zM32 29h2v1H32zM4 30h7v1H4zM12 30h2v1H12zM15 30h2v1H15zM18 30h1v1H18zM20 30h1v1H20zM23 30h3v1H23zM27 30h2v1H27zM30 30h1v1H30zM32 30h1v1H32zM4 31h1v1H4zM10 31h1v1H10zM12 31h1v1H12zM14 31h1v1H14zM16 31h1v1H16zM18 31h1v1H18zM20 31h1v1H20zM25 31h4v1H25zM32 31h4v1H32zM4 32h1v1H4zM6 32h3v1H6zM10 32h1v1H10zM13 32h1v1H13zM16 32h1v1H16zM19 32h1v1H19zM21 32h1v1H21zM24 32h1v1H24zM27 32h6v1H27zM34 32h3v1H34zM4 33h1v1H4zM6 33h3v1H6zM10 33h1v1H10zM12 33h5v1H12zM18 33h1v1H18zM22 33h6v1H22zM31 33h1v1H31zM33 33h2v1H33zM36 33h1v1H36zM4 34h1v1H4zM6 34h3v1H6zM10 34h1v1H10zM12 34h2v1H12zM15 34h1v1H15zM18 34h1v1H18zM23 34h1v1H23zM25 34h7v1H25zM33 34h1v1H33zM4 35h1v1H4zM10 35h1v1H10zM14 35h3v1H14zM18 35h4v1H18zM23 35h1v1H23zM27 35h2v1H27zM30 35h3v1H30zM36 35h1v1H36zM4 36h7v1H4zM12 36h6v1H12zM19 36h3v1H19zM25 36h1v1H25zM27 36h1v1H27zM29 36h2v1H29zM32 36h1v1H32zM34 36h1v1H34z"/></svg>
+    <form method="dialog"><button>닫기</button></form>
+  </dialog>
   <script>
-    const copyButton = document.querySelector('[data-copy-card]');
-    const copyStatus = document.querySelector('[data-copy-status]');
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      copyButton.hidden = false;
-      copyButton.addEventListener('click', async () => {
-        copyStatus.textContent = '';
-        try {
-          await navigator.clipboard.writeText(document.querySelector('link[rel="canonical"]').href);
-          copyStatus.textContent = '명함 링크를 복사했어요.';
-        } catch {
-          copyStatus.textContent = '주소창에서 명함 링크를 복사할 수 있어요.';
-        }
-      });
+    const dialog = document.querySelector('dialog');
+    const show = document.getElementById('show');
+    const copy = document.getElementById('copy');
+    const statusLine = document.querySelector('.status');
+    show.hidden = copy.hidden = false;
+    show.onclick = () => dialog.showModal();
+    dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+    let timer;
+    copy.onclick = async () => {
+      const link = document.querySelector('link[rel="canonical"]').href;
+      try {
+        await navigator.clipboard.writeText(link);
+        statusLine.textContent = '명함 링크를 복사했어요.';
+        clearTimeout(timer);
+        timer = setTimeout(() => { statusLine.textContent = ''; }, 2200);
+      } catch {
+        window.prompt('명함 주소를 복사하세요.', link);
+      }
+    };
+
+    const canvas = document.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    const shapes = ["M22 43L48 23H108L94 37H54L37 50V64L22 76Z","M45 69L63 55H94L80 69H68L59 76V91H107L92 105H30L45 93Z"].map(d => new Path2D(d));
+    const pause = document.getElementById('pause');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const tau = 2 * Math.PI;
+    let w, h, size, density, frame, last;
+    let running = !motion.matches;
+    let time = running ? 0 : 2;
+    let target = 0, angle = 0, drag = null;
+
+    function resize() {
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      size = Math.min(w, h);
+      density = Math.min(2, devicePixelRatio || 1);
+      canvas.width = Math.round(w * density);
+      canvas.height = Math.round(h * density);
+      draw();
     }
+
+    // Each cross-section of the metal follows the original two paths.
+    function draw() {
+      if (!size) return;
+      ctx.setTransform(density, 0, 0, density, w * density / 2, h * density / 2);
+      ctx.clearRect(-w / 2, -h / 2, w, h);
+      const scale = size / 135;
+      ctx.scale(scale, scale);
+      const settle = Math.pow(Math.max(0, 1 - time / 1.45), 3);
+      const yaw = -.41 + Math.sin(time * .64) * .28 + angle + settle * 1.97;
+      const pitch = -.22 + Math.cos(time * .79) * .11;
+      const cx = Math.cos(yaw), sx = Math.sin(yaw);
+      const cy = Math.cos(pitch), sy = Math.sin(pitch);
+      const spread = 1 + settle * 4 + Math.pow(Math.max(0, Math.sin(time * .87 - 1.85)), 6) * .62;
+      const light = Math.sin(time * 1.13 + angle) * 42;
+      const glow = ctx.createRadialGradient(light * .5, -6, 0, 0, 0, 68);
+      glow.addColorStop(0, '#759dff36');
+      glow.addColorStop(1, '#3457b000');
+      ctx.fillStyle = glow;
+      ctx.fillRect(-70,-70,140,140);
+
+      // A thin, foreshortened orbit passes behind and in front of the mark.
+      function orbit(front) {
+        ctx.save();
+        ctx.rotate(-.43 + .13 * Math.sin(time * .46));
+        const start = front ? 0 : Math.PI;
+        const orbitWidth = Math.min(76, w / scale * .52);
+        const orbitHeight = 19 + 6 * Math.sin(time * .51);
+        ctx.beginPath();
+        ctx.ellipse(0,0,orbitWidth,orbitHeight,0,start,start+Math.PI);
+        ctx.strokeStyle = front ? '#b6d7ff72' : '#aec6ff4a';
+        ctx.lineWidth = .17;
+        ctx.stroke();
+        for (let i = 0; i < 62; i++) {
+          const a = (time * .92 + i * 2.39996) % tau;
+          if ((a < Math.PI) !== front) continue;
+          const x = orbitWidth * Math.cos(a);
+          const y = orbitHeight * Math.sin(a);
+          ctx.fillStyle = i === 0 ? '#f3fcff' : '#a9cdffa0';
+          ctx.beginPath();
+          ctx.arc(x,y,i === 0 ? .88 : .17,0,tau);
+          ctx.fill();
+          if (i === 0) {
+            const flare = ctx.createRadialGradient(x,y,0,x,y,5);
+            flare.addColorStop(0,'#91c9ffad');
+            flare.addColorStop(1,'#6a9fff00');
+            ctx.fillStyle = flare;
+            ctx.fillRect(x-5,y-5,10,10);
+          }
+        }
+        ctx.restore();
+      }
+      orbit(false);
+      ctx.save();
+      ctx.rotate(-.09 + .055 * Math.sin(.9*time) + .4*settle);
+      for (let layer=0; layer<=30; layer++) {
+        const depth = (layer-15) * .64 * spread * (cx < 0 ? -1 : 1);
+        ctx.save();
+        ctx.transform(cx, sx*sy, 0, cy, depth*sx, -depth*cx*sy);
+        ctx.translate(-65,-64);
+        const face = layer === 30;
+        const stripe = layer % 3 === 0;
+        const metal = ctx.createLinearGradient(16,18+light,92,114+light);
+        const palette = face
+          ? ['#7384ab','#e7f3ff','#ffffff','#9faeca','#526486','#b2c8ec','#effaff','#7383a5']
+          : ['#111a31','#9daec6','#33476e','#0a0e20','#6479a7','#e0edff','#394d8c','#11182c'];
+        palette.forEach((color,index) => metal.addColorStop(index / 7, color));
+        ctx.fillStyle = metal;
+        ctx.strokeStyle = face ? '#f1faff' : stripe ? '#b9d7ffb8' : '#101931bd';
+        ctx.lineWidth = face ? .39 : .2;
+        shapes.forEach((path,index) => {
+          ctx.save();
+          const offset = (index ? 1 : -1) * settle;
+          ctx.translate(14*offset, 27*offset);
+          ctx.fill(path);
+          ctx.stroke(path);
+          ctx.restore();
+        });
+        ctx.restore();
+      }
+      ctx.restore();
+      orbit(true);
+    }
+
+    function tick(now) {
+      const dt = Math.min(.05,(now-last)/1000);
+      last = now;
+      time += dt;
+      angle += (target-angle) * (1-Math.exp(-dt*10));
+      draw();
+      frame = requestAnimationFrame(tick);
+    }
+    function play() {
+      cancelAnimationFrame(frame);
+      pause.hidden = false;
+      pause.setAttribute('aria-label',running ? '모션 일시정지' : '모션 재생');
+      pause.querySelector('path').setAttribute('d',running ? 'M8 5v14M16 5v14' : 'M7 4l12 8-12 8z');
+      if (running && !document.hidden && !dialog.open) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    }
+    pause.onclick = () => { running = !running; play(); };
+    document.addEventListener('visibilitychange',play);
+    dialog.addEventListener('close',play);
+    show.addEventListener('click',play);
+    motion.addEventListener('change', () => {
+      running = !motion.matches;
+      if (!running) time = Math.max(time, 1.5);
+      draw();
+      play();
+    });
+    function rotate(delta) {
+      target += delta;
+      if (!running) { angle = target; draw(); }
+    }
+    canvas.onpointerdown = event => {
+      canvas.setPointerCapture(event.pointerId);
+      drag = event.clientX;
+    };
+    canvas.onpointermove = event => {
+      if (drag === null) return;
+      rotate((event.clientX - drag) / size * tau);
+      drag = event.clientX;
+    };
+    canvas.onlostpointercapture = () => { drag = null; };
+    canvas.onkeydown = event => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        rotate(event.key === 'ArrowRight' ? .25 : -.25);
+      }
+    };
+    new ResizeObserver(resize).observe(canvas);
+    resize();
+    play();
   </script>
 </body>
 </html>
