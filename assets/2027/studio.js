@@ -4,6 +4,74 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const text = (ko, en) => english ? en : ko;
 
+  for (const study of document.querySelectorAll('.ex-home [data-study]')) {
+    const stage = study.querySelector('.study-images');
+    const photos = Array.from(stage.querySelectorAll('img'));
+    const group = study.querySelector('.study-steps');
+    const buttons = Array.from(group.querySelectorAll('button'));
+    const dialog = study.querySelector('dialog');
+    const compare = study.querySelector('[aria-haspopup="dialog"]');
+    let current = 0;
+    function select(index, focus = false) {
+      const changed = index !== current;
+      current = index;
+      buttons.forEach((button, i) => {
+        button.setAttribute('aria-checked', String(i === index));
+        button.tabIndex = i === index ? 0 : -1;
+        photos[i].hidden = i !== index;
+      });
+      if (focus) buttons[index].focus({preventScroll:true});
+      if (changed && !reduced.matches) {
+        photos[index].animate([{opacity:.65},{opacity:1}], {duration:200, easing:'cubic-bezier(.2,0,0,1)'});
+      }
+    }
+    const step = offset => (current + offset + buttons.length) % buttons.length;
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => select(index));
+      button.addEventListener('keydown', event => {
+        const next = {ArrowLeft:step(-1), ArrowUp:step(-1), ArrowRight:step(1),
+          ArrowDown:step(1), Home:0, End:buttons.length - 1}[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        select(next, true);
+      });
+    });
+    const advance = stage.querySelector('button');
+    let origin, dragged = false;
+    advance.hidden = false;
+    advance.addEventListener('click', event => {
+      if (!dragged || event.detail === 0) select(step(1));
+    });
+    stage.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      dragged = false;
+      origin = [event.clientX, event.clientY];
+      if (event.isTrusted && advance.setPointerCapture)
+        advance.setPointerCapture(event.pointerId);
+    });
+    stage.addEventListener('pointercancel', () => { origin = null; });
+    stage.addEventListener('pointerup', event => {
+      if (!origin || !event.isPrimary) return;
+      const dx = event.clientX - origin[0], dy = event.clientY - origin[1];
+      origin = null;
+      dragged = Math.hypot(dx, dy) > 10;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) select(step(-Math.sign(dx)));
+    });
+    if (dialog.showModal) {
+      compare.addEventListener('click', () => dialog.showModal());
+      dialog.addEventListener('close', () => compare.focus({preventScroll:true}));
+      dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const box = dialog.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX > box.right ||
+            event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+      });
+      compare.hidden = false;
+    }
+    select(0);
+    group.hidden = false;
+  }
+
   for (const gallery of document.querySelectorAll('.ex27 .ex-collection')) {
     const group = gallery.querySelector('[role="radiogroup"]');
     const choices = Array.from(group.querySelectorAll('[role="radio"]'));
