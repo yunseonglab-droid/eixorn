@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#080809">
+  <meta name="theme-color" content="#080808">
   <title>엄윤성 · 엑소론</title>
   <meta name="description" content="엑소론 엄윤성입니다. 사진을 찍고 전시합니다. 그 과정에서 필요한 도구도 직접 만들어요.">
   <link rel="canonical" href="https://yunseonglab-droid.github.io/eixorn/card/">
@@ -16,91 +16,11 @@
   <meta property="og:image:alt" content="EIXORN 워드마크">
   <link rel="icon" href="../assets/eixorn-favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/fonts/pretendardvariable-dynamic-subset.css">
-  <style>
-    * { box-sizing: border-box; }
-    :root { color-scheme: only light; font-family: "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; background: #fafaf9; color: #151515; }
-    body,h1,p { margin: 0; }
-    a,button { color: inherit; font: inherit; cursor: pointer; text-decoration: none; }
-    button { border: 0; background: transparent; padding: 0; }
-    [hidden] { display:none!important; }
-    :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-    .exposure {
-      width: 100%; height: clamp(245px, 50svh, 680px);
-      position: relative; display: grid; place-items: center;
-      overflow: hidden; isolation:isolate; color: white; background: #060608;
-      touch-action: pan-y;
-    }
-    .exposure:focus-visible { outline-offset: -5px; }
-    canvas { position:absolute; inset:0; width:100%; height:100%; z-index:-1; }
-    .exposure svg { width: min(44vw, 540px); overflow:visible; }
-    .exposure path { transform-box: fill-box; transform-origin:center; }
-    main { width:min(86%, 960px); margin:auto; padding:clamp(40px,8svh,90px) 0 max(22px,env(safe-area-inset-bottom)); }
-    .row,nav { display:flex; align-items:center; justify-content:space-between; }
-    h1 { font-size:clamp(2.2rem,4vw,3.4rem); font-weight:560; letter-spacing:-.055em; line-height:1.18; }
-    .name { display:flex; align-items:baseline; gap:1rem; }
-    .english { font-size:clamp(1.2rem,2.1vw,1.65rem); letter-spacing:-.035em; font-weight:400; }
-    .role { display:inline-flex; align-items:center; min-height:44px; color:#5b5b59; font-size:1rem; }
-    .mail { display:inline-flex; align-items:center; min-height:44px; font-size:clamp(1.2rem,2.35vw,1.8rem); letter-spacing:-.035em; }
-    .qr { display: grid; place-items:center; width:48px; height:48px; margin-right:-9px; }
-    .qr svg { width:28px; height:28px; stroke:currentColor; stroke-width:1.5; fill:none; }
-    nav { margin-top:clamp(1.6rem,5svh,4rem); border-top:1px solid #ccc; padding-top:10px; font-size:1rem; }
-    nav > * { display:inline-flex; align-items:center; min-height:44px; font-weight:480; }
-    nav > *:hover,.role:hover,.mail:hover { text-decoration: underline; text-underline-offset:.3em; }
-    .status { text-align:right; font-size:.9rem; color:#595959; }
-    dialog { width:min(86vw,21rem); padding:1.7rem; border:0; background:white; color:#171615; text-align:center; }
-    dialog::backdrop { background:#0008; backdrop-filter:blur(8px); }
-    dialog svg { width:100%; display:block; }
-    dialog p { font-size:1rem; font-weight:540; }
-    dialog button { min-height:44px; width:100%; border-top:1px solid #ddd; }
-    @media(max-width:640px) {
-      .exposure { height:clamp(230px,51svh,510px); }
-      .exposure svg { width:72vw; }
-      main { padding-top:clamp(30px,6svh,68px); }
-      .name { display:block; }
-      .english { margin-top:.35rem; font-size:1.15rem; }
-      .row { align-items:flex-start; }
-      .role { font-size:.95rem; }
-      .mail { margin-top:1rem; }
-      nav { font-size:.91rem; }
-    }
-    @media(max-width:640px) and (max-height:700px) {
-      .exposure { height:43svh; }
-      main { padding-top:24px; }
-      .mail { margin-top:0; }
-      nav { margin-top:16px; }
-    }
-    @media(prefers-reduced-motion:no-preference) {
-      .reveal svg { animation: pull .98s cubic-bezier(.72,0,.19,1) both; }
-      .reveal path { animation: unfold .8s ease-out both; }
-      .reveal path:nth-child(even) { animation-delay:.09s; }
-      .reveal + main :is(h1,.english,.role,.mail,.qr,nav > *) {
-        animation: lift .64s cubic-bezier(.18,.8,.22,1) var(--delay) backwards;
-      }
-      h1 { --delay: .42s; }
-      .english { --delay: .54s; }
-      .role { --delay: .65s; }
-      .qr { --delay: .71s; }
-      .mail { --delay: .77s; }
-      nav > :first-child { --delay: .96s; }
-      nav > :nth-child(2) { --delay: 1.03s; }
-      nav > :last-child { --delay: 1.1s; }
-      .reveal + main nav { position:relative; border-top-color:transparent; }
-      .reveal + main nav::before {
-        content:""; position:absolute; inset:-1px 0 auto; height:1px; background:#ccc;
-        transform-origin:left; animation: rule .65s .85s cubic-bezier(.2,.74,.27,1) backwards;
-      }
-      .reveal + main :focus-visible { animation:none; }
-      @keyframes rule { from { transform:scaleX(0); } }
-      @keyframes pull { from {transform:scale(1.85)} to {transform:scale(1)} }
-      @keyframes unfold { from {opacity:0;transform:perspective(260px) rotateX(-80deg)} to {opacity:1;transform:none} }
-      @keyframes lift {
-        from { opacity:0; transform:translateY(18px); clip-path:inset(0 0 95%); }
-        to { opacity:1; transform:translateY(0); clip-path:inset(0 0 0); }
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="/eixorn/assets/2027/tokens.css">
+<link rel="stylesheet" href="/eixorn/assets/2027/studio.css">
+<script defer src="/eixorn/assets/2027/studio.js"></script>
 </head>
-<body>
+<body class="ex27 ex-contact">
   <button class="exposure reveal" type="button" aria-label="엑소론 명함 모션 다시 보기">
     <canvas aria-hidden="true"></canvas>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 607 98" aria-hidden="true">
@@ -133,82 +53,13 @@
       <button id="copy" hidden>명함 링크 복사</button>
     </nav>
     <p class="status" role="status"></p>
+    <div class="ex-error" hidden><p role="alert"></p><input readonly aria-label="명함 주소"><button type="button">닫기</button></div>
   </main>
   <dialog aria-label="엑소론 디지털 명함 QR">
     <p>엄윤성 · EIXORN</p>
     <svg viewBox="0 0 41 41" role="img" aria-label="명함으로 연결되는 QR 코드" shape-rendering="crispEdges"><path d="M4 4h7v1H4zM12 4h2v1H12zM15 4h1v1H15zM17 4h1v1H17zM20 4h2v1H20zM23 4h3v1H23zM27 4h1v1H27zM30 4h7v1H30zM4 5h1v1H4zM10 5h1v1H10zM12 5h1v1H12zM14 5h2v1H14zM17 5h1v1H17zM22 5h1v1H22zM24 5h1v1H24zM27 5h2v1H27zM30 5h1v1H30zM36 5h1v1H36zM4 6h1v1H4zM6 6h3v1H6zM10 6h1v1H10zM13 6h1v1H13zM15 6h1v1H15zM21 6h1v1H21zM23 6h2v1H23zM28 6h1v1H28zM30 6h1v1H30zM32 6h3v1H32zM36 6h1v1H36zM4 7h1v1H4zM6 7h3v1H6zM10 7h1v1H10zM12 7h2v1H12zM16 7h1v1H16zM18 7h3v1H18zM24 7h1v1H24zM26 7h1v1H26zM28 7h1v1H28zM30 7h1v1H30zM32 7h3v1H32zM36 7h1v1H36zM4 8h1v1H4zM6 8h3v1H6zM10 8h1v1H10zM15 8h4v1H15zM21 8h1v1H21zM24 8h3v1H24zM28 8h1v1H28zM30 8h1v1H30zM32 8h3v1H32zM36 8h1v1H36zM4 9h1v1H4zM10 9h1v1H10zM13 9h1v1H13zM15 9h1v1H15zM17 9h1v1H17zM21 9h1v1H21zM23 9h3v1H23zM28 9h1v1H28zM30 9h1v1H30zM36 9h1v1H36zM4 10h7v1H4zM12 10h1v1H12zM14 10h1v1H14zM16 10h1v1H16zM18 10h1v1H18zM20 10h1v1H20zM22 10h1v1H22zM24 10h1v1H24zM26 10h1v1H26zM28 10h1v1H28zM30 10h7v1H30zM12 11h1v1H12zM14 11h3v1H14zM18 11h1v1H18zM21 11h1v1H21zM24 11h1v1H24zM26 11h1v1H26zM4 12h1v1H4zM6 12h2v1H6zM9 12h3v1H9zM13 12h4v1H13zM18 12h1v1H18zM21 12h3v1H21zM25 12h1v1H25zM30 12h1v1H30zM33 12h1v1H33zM35 12h2v1H35zM4 13h4v1H4zM9 13h1v1H9zM13 13h1v1H13zM15 13h1v1H15zM18 13h1v1H18zM20 13h1v1H20zM22 13h4v1H22zM27 13h1v1H27zM30 13h2v1H30zM33 13h2v1H33zM36 13h1v1H36zM5 14h1v1H5zM8 14h4v1H8zM14 14h1v1H14zM18 14h1v1H18zM20 14h2v1H20zM25 14h1v1H25zM27 14h2v1H27zM31 14h3v1H31zM35 14h2v1H35zM8 15h2v1H8zM12 15h1v1H12zM14 15h1v1H14zM17 15h2v1H17zM20 15h1v1H20zM22 15h3v1H22zM26 15h2v1H26zM29 15h1v1H29zM31 15h1v1H31zM33 15h1v1H33zM35 15h2v1H35zM4 16h4v1H4zM9 16h2v1H9zM13 16h2v1H13zM16 16h1v1H16zM22 16h2v1H22zM26 16h1v1H26zM28 16h2v1H28zM32 16h2v1H32zM35 16h2v1H35zM5 17h2v1H5zM11 17h1v1H11zM13 17h5v1H13zM20 17h1v1H20zM22 17h1v1H22zM25 17h1v1H25zM28 17h1v1H28zM31 17h1v1H31zM33 17h3v1H33zM4 18h3v1H4zM10 18h3v1H10zM15 18h2v1H15zM19 18h4v1H19zM25 18h1v1H25zM28 18h1v1H28zM30 18h4v1H30zM4 19h2v1H4zM7 19h1v1H7zM9 19h1v1H9zM12 19h5v1H12zM18 19h1v1H18zM20 19h1v1H20zM23 19h3v1H23zM27 19h1v1H27zM29 19h6v1H29zM5 20h1v1H5zM8 20h1v1H8zM10 20h1v1H10zM13 20h3v1H13zM18 20h2v1H18zM22 20h5v1H22zM28 20h3v1H28zM32 20h3v1H32zM4 21h2v1H4zM8 21h2v1H8zM11 21h1v1H11zM16 21h1v1H16zM18 21h2v1H18zM21 21h1v1H21zM26 21h3v1H26zM30 21h1v1H30zM32 21h2v1H32zM35 21h2v1H35zM4 22h2v1H4zM8 22h1v1H8zM10 22h1v1H10zM14 22h2v1H14zM17 22h1v1H17zM19 22h3v1H19zM25 22h2v1H25zM28 22h5v1H28zM34 22h1v1H34zM4 23h1v1H4zM6 23h4v1H6zM12 23h1v1H12zM14 23h1v1H14zM17 23h1v1H17zM19 23h2v1H19zM23 23h2v1H23zM28 23h2v1H28zM32 23h1v1H32zM6 24h1v1H6zM9 24h4v1H9zM17 24h1v1H17zM22 24h6v1H22zM33 24h3v1H33zM4 25h3v1H4zM8 25h2v1H8zM11 25h1v1H11zM13 25h1v1H13zM15 25h3v1H15zM19 25h1v1H19zM21 25h2v1H21zM25 25h1v1H25zM27 25h4v1H27zM33 25h1v1H33zM36 25h1v1H36zM10 26h2v1H10zM13 26h4v1H13zM18 26h1v1H18zM20 26h2v1H20zM25 26h3v1H25zM31 26h1v1H31zM34 26h3v1H34zM5 27h4v1H5zM11 27h1v1H11zM13 27h1v1H13zM17 27h1v1H17zM20 27h1v1H20zM22 27h2v1H22zM27 27h2v1H27zM31 27h2v1H31zM35 27h1v1H35zM4 28h1v1H4zM7 28h2v1H7zM10 28h3v1H10zM18 28h2v1H18zM21 28h1v1H21zM26 28h7v1H26zM12 29h2v1H12zM16 29h1v1H16zM18 29h4v1H18zM23 29h1v1H23zM25 29h1v1H25zM27 29h2v1H27zM32 29h2v1H32zM4 30h7v1H4zM12 30h2v1H12zM15 30h2v1H15zM18 30h1v1H18zM20 30h1v1H20zM23 30h3v1H23zM27 30h2v1H27zM30 30h1v1H30zM32 30h1v1H32zM4 31h1v1H4zM10 31h1v1H10zM12 31h1v1H12zM14 31h1v1H14zM16 31h1v1H16zM18 31h1v1H18zM20 31h1v1H20zM25 31h4v1H25zM32 31h4v1H32zM4 32h1v1H4zM6 32h3v1H6zM10 32h1v1H10zM13 32h1v1H13zM16 32h1v1H16zM19 32h1v1H19zM21 32h1v1H21zM24 32h1v1H24zM27 32h6v1H27zM34 32h3v1H34zM4 33h1v1H4zM6 33h3v1H6zM10 33h1v1H10zM12 33h5v1H12zM18 33h1v1H18zM22 33h6v1H22zM31 33h1v1H31zM33 33h2v1H33zM36 33h1v1H36zM4 34h1v1H4zM6 34h3v1H6zM10 34h1v1H10zM12 34h2v1H12zM15 34h1v1H15zM18 34h1v1H18zM23 34h1v1H23zM25 34h7v1H25zM33 34h1v1H33zM4 35h1v1H4zM10 35h1v1H10zM14 35h3v1H14zM18 35h4v1H18zM23 35h1v1H23zM27 35h2v1H27zM30 35h3v1H30zM36 35h1v1H36zM4 36h7v1H4zM12 36h6v1H12zM19 36h3v1H19zM25 36h1v1H25zM27 36h1v1H27zM29 36h2v1H29zM32 36h1v1H32zM34 36h1v1H34z"/></svg>
     <form method="dialog"><button>닫기</button></form>
   </dialog>
-  <script>
-    const dialog = document.querySelector('dialog');
-    const show = document.getElementById('show');
-    const copy = document.getElementById('copy');
-    const statusLine = document.querySelector('.status');
-    show.hidden = copy.hidden = false;
-    show.onclick = () => dialog.showModal();
-    dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
-    let timer;
-    copy.onclick = async () => {
-      const link = document.querySelector('link[rel="canonical"]').href;
-      try {
-        await navigator.clipboard.writeText(link);
-        statusLine.textContent = '명함 링크를 복사했어요.';
-        clearTimeout(timer);
-        timer = setTimeout(() => { statusLine.textContent = ''; }, 2200);
-      } catch {
-        window.prompt('명함 주소를 복사하세요.', link);
-      }
-    };
-
-    const cover = document.querySelector('.exposure');
-    const film = cover.querySelector('canvas');
-    const ctx = film.getContext('2d', {alpha:false});
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    // The two lit edges shift horizontally under narrow vertical glass facets.
-    function expose() {
-      const density = Math.min(devicePixelRatio || 1, 2, 2240 / cover.clientWidth);
-      const width = film.width = Math.round(cover.clientWidth * density);
-      const height = film.height = Math.round(cover.clientHeight * density);
-      const pixels = ctx.createImageData(width,height);
-      const data = pixels.data;
-      const ribs = Math.max(36, Math.round(width / density / 13));
-      for (let i = 0; i < width; i++) {
-        const x = i / width;
-        const phase = (x * ribs) % 1;
-        const lens = Math.pow(phase, 3) - .24;
-        const u = x + .06 * lens;
-        const crest = .37 - .66 * u + .11 * Math.sin(6 * u + .7);
-        const valley = 1.25 - .56 * u + .14 * Math.sin(5 * u - 1.4);
-        const transmission = .97 - .6 * phase + .29 * phase ** 12;
-        for (let j = 0; j < height; j++) {
-          const y = j / height;
-          const d = crest - y;
-          const e = y - valley;
-          const upper = Math.exp(d * (d > 0 ? -4.8 : 35));
-          const lower = Math.exp(e * (e > 0 ? -5 : 40));
-          const shade = (upper + lower) * transmission * (.52 + .48 * Math.min(1, Math.abs(y-.5)*6));
-          const grain = (Math.random() - .5) * (6 + 18 * shade);
-          const tone = 7 + shade * 268 + grain;
-          const p = 4 * (j * width + i);
-          data[p] = tone;
-          data[p+1] = tone + 1 + shade * 5;
-          data[p+2] = tone + 2 + shade * 11;
-          data[p+3] = 255;
-        }
-      }
-      ctx.putImageData(pixels,0,0);
-    }
-    new ResizeObserver(expose).observe(cover);
-    function reveal() {
-      if (reduced.matches) return;
-      cover.classList.remove('reveal');
-      void cover.offsetWidth;
-      cover.classList.add('reveal');
-      film.animate([{transform:'scale(1.42) translateX(-6%)'}, {transform:'scale(1)'}],
-                   {duration:1500,easing:'cubic-bezier(.25,.7,.15,1)'});
-    }
-    cover.addEventListener('click',reveal);
-    reveal();
-  </script>
+  
 </body>
 </html>
