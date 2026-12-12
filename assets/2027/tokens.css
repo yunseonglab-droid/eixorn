@@ -1,0 +1,46 @@
+.ex27{
+  /* EIXORN Brand Language 2027 — official colour tokens (design freeze 2026-12-12). No other colours. */
+  --eixorn-canvas: #080808;  /* 가장 깊은 화면 바탕 */
+  --eixorn-background: #090909;  /* 기본 어두운 바탕 · 명함 뒷면 색지 */
+  --eixorn-surface: #141414;  /* 패널·카드 */
+  --eixorn-elevated: #232323;  /* 선택·떠 있는 요소 */
+  --eixorn-border: #484848;  /* 테두리 */
+  --eixorn-hairline: #2C2C2C;  /* 구분선 */
+  --eixorn-text: #F4F4F4;  /* 어두운 바탕 위 본문 */
+  --eixorn-wordmark: #F4F4F0;  /* 워드마크 · 밝은 인쇄 1도 */
+  --eixorn-accent: #E7E8E3;  /* 주 버튼 · 비교선 · RETURN 선 */
+  --eixorn-muted: #C3C3C3;  /* 보조 글자 */
+  --eixorn-faint: #A1A1A1;  /* 캡션 */
+  --eixorn-paper: #E8EBE3;  /* 밝은 바탕 · 인쇄물 바탕 */
+  --eixorn-ink: #171A17;  /* 인쇄·제품의 검정 */
+  --eixorn-paperMuted: #414840;  /* Paper 위 보조 글자 */
+  --eixorn-paperLine: #B4BCB2;  /* Paper 위 구분선 (공식 site.css 값) */
+  --eixorn-radius-control: 8px;   /* official site.css */
+  --eixorn-radius-panel: 14px;    /* official site.css */
+  --eixorn-radius-paper: 12px;    /* verify */
+  --eixorn-touch-min: 44px;
+  --eixorn-signature-cut: 43deg;
+  --eixorn-font: "EIXORN Sans", "Manrope", "SUIT", sans-serif;  /* EIXORN Sans file not yet available: Manrope + SUIT temporary */
+  --eixorn-type-display: 400 72px/76px var(--eixorn-font);  --eixorn-tracking-display: -.035em;
+  --eixorn-type-headline: 400 44px/52px var(--eixorn-font);  --eixorn-tracking-headline: -.028em;
+  --eixorn-type-title: 500 28px/36px var(--eixorn-font);  --eixorn-tracking-title: -.015em;
+  --eixorn-type-body: 400 17px/28px var(--eixorn-font);  --eixorn-tracking-body: 0;
+  --eixorn-type-caption: 400 13px/20px var(--eixorn-font);  --eixorn-tracking-caption: 0;
+  --eixorn-type-index: 500 12px/16px var(--eixorn-font);  --eixorn-tracking-index: .04em;
+  /* 1.0.1 — semantic aliases of official colours (no new colours) */
+  --eixorn-field: var(--eixorn-wordmark);          /* replaces the non-official portfolio input background (dE2000 1.61) */
+  --eixorn-field-border: var(--eixorn-paperMuted); /* input boundary 7.83:1 (WCAG 1.4.11) */
+  --eixorn-focus-dark: var(--eixorn-accent);
+  --eixorn-focus-paper: var(--eixorn-ink);
+  /* 1.0.1 — motion (implementation defaults) */
+  --eixorn-dur-fast: 120ms;
+  --eixorn-dur-base: 200ms;
+  --eixorn-ease: cubic-bezier(.2,0,0,1);
+}
+@media (prefers-reduced-motion: reduce){.ex27{--eixorn-dur-fast:0s;--eixorn-dur-base:0s}}
+@font-face{font-family:"Manrope";src:url("./fonts/manrope-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"SUIT";src:url("./fonts/SUIT-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Manrope";src:url("./fonts/manrope-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"SUIT";src:url("./fonts/SUIT-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Manrope";src:url("./fonts/manrope-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"SUIT";src:url("./fonts/SUIT-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
