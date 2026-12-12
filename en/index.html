@@ -22,8 +22,8 @@
 <noscript><style>.hero-video{display:none}.hero-video:not([hidden]) + .hero-wordmark{opacity:1}</style></noscript>
 <script src="/eixorn/assets/site.js?v=product-films-20261128" defer></script>
 <link rel="stylesheet" href="/eixorn/assets/2027/tokens.css">
-<link rel="stylesheet" href="/eixorn/assets/2027/studio.css">
-<script defer src="/eixorn/assets/2027/studio.js"></script>
+<link rel="stylesheet" href="/eixorn/assets/2027/studio.css?v=photo-study-1">
+<script defer src="/eixorn/assets/2027/studio.js?v=photo-study-1"></script>
 </head>
 <body class="home" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -96,39 +96,47 @@
       </figure>
     </section>
   </div>
-  <section class="ex-engineering" aria-labelledby="engineering-title">
-    <div><p class="ex-label" lang="en">Design &amp; Engineering</p>
-      <h2 id="engineering-title">We build tools that help you revisit exhibitions and restore photographs.</h2>
-      <a class="ex-link" href="/eixorn/en/portfolio/">Portfolio <svg class="ex-arrow" viewBox="0 0 15 10" width="15" height="10" aria-hidden="true"><path d="M0 5h13.4M9.2 .8L13.4 5 9.2 9.2" fill="none" stroke="currentColor" stroke-width="1.35"/></svg></a>
+  <section class="ex-engineering" aria-labelledby="engineering-title" data-study>
+    <div class="study-copy">
+      <p class="ex-label" lang="en">Design &amp; Engineering</p>
+      <h2 id="engineering-title">Repairing a torn photograph</h2>
+      <p class="ex-body">We simulated a tear on a copy of the photograph and used Aether to repair only the marked area.</p>
     </div>
-    <figure class="compare-figure" aria-labelledby="case-aether-comparison-title" data-comparison>
-      <div class="compare-toolbar">
-        <h3 class="compare-title" id="case-aether-comparison-title">Façade restoration before and after</h3>
-        <div class="compare-mode" role="group" aria-label="Comparison view" hidden>
-          <button type="button" data-compare-mode="slider" aria-pressed="false">Slider</button>
-          <button type="button" data-compare-mode="pair" aria-pressed="true">Side by side</button>
+    <figure class="study-plate">
+      <div class="study-frame">
+        <svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><path d="M0 0H22L20.5 1.4H1.4V20.5L0 22Z" fill="currentColor"/></svg><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><path d="M0 0H22L20.5 1.4H1.4V20.5L0 22Z" fill="currentColor"/></svg><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><path d="M0 0H22L20.5 1.4H1.4V20.5L0 22Z" fill="currentColor"/></svg><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><path d="M0 0H22L20.5 1.4H1.4V20.5L0 22Z" fill="currentColor"/></svg>
+        <div class="study-images" aria-live="polite" aria-atomic="true">
+          <img src="/eixorn/assets/aether-case/input.webp" width="445" height="540" loading="lazy" decoding="async" alt="A simulated white tear across a portrait of a mother and her children" draggable="false">
+          <img src="/eixorn/assets/aether-case/mask.webp" width="445" height="540" loading="lazy" decoding="async" alt="The repair mask following the tear" draggable="false">
+          <img src="/eixorn/assets/aether-case/repair.webp" width="445" height="540" loading="lazy" decoding="async" alt="The portrait after repair, with the sleeve and arm reconnected" draggable="false">
+          <button type="button" hidden aria-label="Show next restoration stage"></button>
         </div>
       </div>
-      <div class="compare-pair" data-compare-pair>
-        <div class="compare-card compare-card-before">
-      <div class="compare-card-label"><strong>Before restoration</strong><span>Test input with obscured windows and stonework</span></div>
-      <img src="/eixorn/assets/aether-sample-before.webp" width="254" height="133" alt="Test input with obscured windows and stonework" loading="lazy" decoding="async">
-    </div>
-        <div class="compare-card compare-card-after">
-      <div class="compare-card-label"><strong>After restoration</strong><span>Aether result using the reference photograph</span></div>
-      <img src="/eixorn/assets/aether-sample-after.webp" width="254" height="133" alt="Aether result using the reference photograph" loading="lazy" decoding="async">
-    </div>
-      </div>
-      <div class="compare" data-compare style="--split:64%" hidden>
-        <img class="compare-image" src="/eixorn/assets/aether-full-after.webp" width="640" height="319" alt="Aether result using the reference photograph" loading="lazy">
-        <img class="compare-image compare-before" src="/eixorn/assets/aether-full-before.webp" width="640" height="319" alt="Test input with obscured windows and stonework" loading="lazy">
-        <span class="compare-label compare-label-before" aria-hidden="true">Before restoration</span>
-        <span class="compare-label compare-label-after" aria-hidden="true">After restoration</span>
-        <input type="range" min="0" max="100" value="64" step="1" aria-label="Restoration comparison position" aria-describedby="case-aether-hint">
-        <span class="compare-divider" aria-hidden="true"><span></span></span>
-      </div>
-      <figcaption class="figure-meta"><span>We obscured part of the windows and stonework in a public-domain photograph, then used the original as a reference to restore the façade.</span><a href="https://commons.wikimedia.org/wiki/File:House_facade_2023.jpg" class="text-link">Original photograph by Open Spaces Historic Places (CC0)</a><span class="compare-hint" id="case-aether-hint" hidden>Move the handle to compare exactly the same part of the image.</span><span class="compare-scroll-note">Scroll or drag the handle to compare.</span></figcaption>
+      <figcaption><a href="https://www.loc.gov/resource/ppmsca.12883/" aria-label="View the original at the Library of Congress · Dorothea Lange, Migrant Mother, 1936">Dorothea Lange, <cite>Migrant Mother</cite>, 1936 <span aria-hidden="true">↗</span></a></figcaption>
     </figure>
+    <div class="study-nav">
+      <div class="study-steps" role="radiogroup" aria-label="Restoration stage" hidden>
+        <button type="button" role="radio" aria-checked="true" tabindex="0"><span aria-hidden="true">01</span>Before</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1"><span aria-hidden="true">02</span>Mask</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1"><span aria-hidden="true">03</span>After</button>
+      </div>
+      <div class="study-actions">
+        <button type="button" aria-haspopup="dialog" aria-controls="study-pair" hidden>
+          <svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M.75 1h7.5v14H.75zM11.75 1h7.5v14h-7.5z"/></svg>Side by side
+        </button>
+        <a class="ex-link" href="/eixorn/en/portfolio/">Portfolio <svg class="ex-arrow" viewBox="0 0 15 10" width="15" height="10" aria-hidden="true"><path d="M0 5h13.4M9.2 .8L13.4 5 9.2 9.2" fill="none" stroke="currentColor" stroke-width="1.35"/></svg></a>
+      </div>
+    </div>
+    <dialog id="study-pair" aria-labelledby="study-title">
+      <div class="study-bar">
+        <h3 id="study-title">Before and after</h3>
+        <form method="dialog"><button autofocus aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 2l16 16M18 2L2 18"/></svg></button></form>
+      </div>
+      <div class="study-pair">
+        <figure><img src="/eixorn/assets/aether-case/input.webp" width="445" height="540" loading="lazy" decoding="async" alt="A simulated white tear across a portrait of a mother and her children" draggable="false"><figcaption>Before</figcaption></figure>
+        <figure><img src="/eixorn/assets/aether-case/repair.webp" width="445" height="540" loading="lazy" decoding="async" alt="The portrait after repair, with the sleeve and arm reconnected" draggable="false"><figcaption>After</figcaption></figure>
+      </div>
+    </dialog>
   </section>
   <section id="collection" class="ex-collection ex-paper" aria-labelledby="collection-title">
     <div class="ex-copy">
