@@ -14,18 +14,12 @@
   .main-nav {gap:6px}
 }
 .ex-page .trace-catalog {aspect-ratio:2560/1550}
-.trace-feature,.trace-intro {
+.trace-intro {
   display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);
   align-items:center;gap:clamp(36px,7vw,112px)
 }
-.trace-feature {
-  overflow:hidden;padding:var(--space) var(--pad);background:var(--eixorn-canvas);
-  border-top:1px solid var(--eixorn-hairline);scroll-margin-top:calc(-1 * var(--work-nav))
-}
-.trace-feature canvas {display:block;width:calc(100% + var(--pad));height:auto}
 .trace-logo {display:flex;align-items:center;gap:.39em;font-size:clamp(30px,3vw,48px);letter-spacing:.11em;font-weight:570}
 .trace-logo img {width:1.32em;height:auto}
-.trace-headline {margin-top:38px;font-size:clamp(36px,4.2vw,68px);line-height:1.16;letter-spacing:-.045em;font-weight:590}
 .trace-body {max-width:27em;margin-top:22px;font-size:clamp(16px,1.25vw,20px);color:var(--eixorn-muted);line-height:1.72;text-wrap:pretty}
 .ex27 .trace-action {
   display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:32px;padding:14px 24px;
@@ -69,9 +63,7 @@
 .trace-download button:hover {color:var(--eixorn-text)}
 #checksum {color:var(--eixorn-muted);margin-bottom:12px;user-select:all}
 @media (max-width: 900px) {
-  .trace-intro,.trace-feature {grid-template-columns:minmax(0,1fr)}
-  .trace-feature {padding-block:70px 12px;gap:0}
-  .trace-feature canvas {margin-top:-4%;max-height:360px;pointer-events:none}
+  .trace-intro {grid-template-columns:minmax(0,1fr)}
   .trace-copy {position:relative;z-index:1}
   .trace-intro {padding-block:54px;gap:48px}
   .trace-preview {width:min(100%,600px);justify-self:center}
@@ -148,30 +140,48 @@
   .trace-guide #checksum {font-size:13px}
 }
 
-/* Keep the first product in view below the studio opening. */
-.studio-opening .hero-stage {
-  min-height:clamp(320px,63svh,760px);
-  padding-block:clamp(36px,6svh,72px) clamp(92px,13svh,124px)
+/* Identical product rhythm and image width below the original studio opening. */
+.ex-home .home-products .ex-product {padding-block:clamp(56px,6vw,104px)}
+.ex-home .home-products .ex-product h2 {margin-top:24px}
+.ex-home .home-products .ex-product figure {max-width:880px;margin-top:clamp(28px,3vw,48px)}
+.ex-home .home-products .ex-product figure img {border-radius:var(--eixorn-radius-paper)}
+.ex-home .home-products .ex-product figcaption {margin-top:16px}
+.ex-home .ex-trace {border-top:1px solid var(--eixorn-hairline);scroll-margin-top:calc(-1 * var(--work-nav))}
+.ex-home .ex-trace .ex-brand a {display:flex;justify-content:center;gap:.35em;letter-spacing:.1em}
+.ex-home .ex-trace .ex-brand img {width:1.25em}
+.ex-home .ex-trace .ex-brand video {width:min(100%,310px);height:124px;object-fit:cover}
+
+/* TRACE product detail */
+.case-trace .case-brand {aspect-ratio:1280/776;max-height:clamp(220px,39svh,420px);background:var(--bg)}
+.case-trace .case-brand :is(img,video) {object-fit:cover}
+.case-trace .case-heading {padding-top:clamp(20px,2vw,32px)}
+.case-trace .case-heading h2 {margin-top:10px}
+.case-trace .trace-action {margin-top:22px}
+.trace-example {background:var(--eixorn-surface);padding-block:clamp(48px,6vw,98px)}
+.trace-example .wrap {max-width:1050px}
+.trace-example h2 {text-align:center;font-size:clamp(26px,3vw,42px);letter-spacing:-.035em;font-weight:580;line-height:1.3}
+.trace-example .trace-preview {display:block;width:100%}
+.trace-example .trace-preview figcaption {margin:20px auto 28px;gap:clamp(14px,3vw,38px)}
+.trace-example .trace-preview button {
+  padding:0 4px;background:none;color:var(--eixorn-muted);
+  border:0;border-bottom:2px solid transparent;font-size:16px;font-weight:530
 }
-.studio-opening .hero-branding {width:min(92%,68rem,120svh)}
-.studio-opening .hero-action {bottom:clamp(16px,3svh,36px)}
-.ex-home > .trace-feature {padding-block:clamp(60px,7vw,120px)}
-.ex-home .ex-product.ex-aether {
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;
-  gap:clamp(28px,6vw,100px);padding-block:clamp(56px,6vw,100px)
-}
-.ex-home .ex-aether .ex-brand {height:68px}
-.ex-home .ex-aether h2 {margin-top:24px;font-size:clamp(24px,2.4vw,36px)}
-.ex-home .ex-product.ex-aether figure {margin:0}
-.ex-home .ex-aether figcaption {margin-top:12px}
-.ex-home .ex-aether figcaption a {display:inline-flex;align-items:center;color:var(--eixorn-text)}
-@media (max-width: 760px) {
-  .studio-opening .hero-stage {min-height:clamp(260px,46svh,460px)}
-  .studio-opening .hero-branding {width:100%}
-  .ex-home > .trace-feature {padding-block:48px 8px}
-  .ex-home > .trace-feature .trace-headline {margin-top:22px}
-  .ex-home .ex-product.ex-aether {grid-template-columns:1fr}
-  .ex-home .ex-aether h2 {margin-top:12px}
-  .ex-home .ex-aether .ex-link {margin-top:10px}
-  .ex-home .ex-product.ex-aether figure {width:min(100%,400px);margin-inline:auto}
+.trace-example .trace-preview button[aria-pressed=true] {color:var(--eixorn-text);border-color:currentColor}
+.trace-example .trace-preview a {display:block;cursor:zoom-in}
+.trace-example .trace-preview img {border:1px solid var(--eixorn-hairline);border-radius:var(--eixorn-radius-panel);filter:none}
+.sample-caption {display:grid;grid-template-columns:1fr 1.6fr;gap:30px;margin-top:30px}
+.sample-caption h3 {font-size:clamp(20px,2vw,26px);font-weight:560;line-height:1.4;letter-spacing:-.025em}
+.sample-caption p,.trace-get p {color:var(--eixorn-muted);font-size:16px;line-height:1.7}
+.case-trace ~ .case-details .case-detail-content p+p {margin-top:12px}
+.trace-get {display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:clamp(40px,5vw,80px);border-bottom:1px solid var(--eixorn-hairline)}
+.trace-get h2 {font-size:clamp(23px,2.4vw,34px);font-weight:550;margin-bottom:14px}
+.trace-get .trace-action {margin:0;flex-shrink:0}
+@media (max-width:760px) {
+  .case-trace .case-heading,.sample-caption {grid-template-columns:minmax(0,1fr);gap:14px}
+  .trace-get {flex-direction:column;align-items:start}
+  .trace-example .trace-preview button {font-size:15px}
+  .trace-example .trace-preview figcaption {margin:12px 0 20px}
+  .trace-example .trace-preview img {border-radius:var(--eixorn-radius-control)}
+  .sample-caption {margin-top:20px;gap:8px}
+  .trace-get .trace-action,.case-trace .trace-action {width:100%;padding-inline:8px}
 }
