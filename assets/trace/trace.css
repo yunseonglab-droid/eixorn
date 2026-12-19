@@ -147,3 +147,31 @@
   .trace-screen span {display:inline-block;font-size:14px;padding:6px 0}
   .trace-guide #checksum {font-size:13px}
 }
+
+/* Keep the first product in view below the studio opening. */
+.studio-opening .hero-stage {
+  min-height:clamp(320px,63svh,760px);
+  padding-block:clamp(36px,6svh,72px) clamp(92px,13svh,124px)
+}
+.studio-opening .hero-branding {width:min(92%,68rem,120svh)}
+.studio-opening .hero-action {bottom:clamp(16px,3svh,36px)}
+.ex-home > .trace-feature {padding-block:clamp(60px,7vw,120px)}
+.ex-home .ex-product.ex-aether {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;
+  gap:clamp(28px,6vw,100px);padding-block:clamp(56px,6vw,100px)
+}
+.ex-home .ex-aether .ex-brand {height:68px}
+.ex-home .ex-aether h2 {margin-top:24px;font-size:clamp(24px,2.4vw,36px)}
+.ex-home .ex-product.ex-aether figure {margin:0}
+.ex-home .ex-aether figcaption {margin-top:12px}
+.ex-home .ex-aether figcaption a {display:inline-flex;align-items:center;color:var(--eixorn-text)}
+@media (max-width: 760px) {
+  .studio-opening .hero-stage {min-height:clamp(260px,46svh,460px)}
+  .studio-opening .hero-branding {width:100%}
+  .ex-home > .trace-feature {padding-block:48px 8px}
+  .ex-home > .trace-feature .trace-headline {margin-top:22px}
+  .ex-home .ex-product.ex-aether {grid-template-columns:1fr}
+  .ex-home .ex-aether h2 {margin-top:12px}
+  .ex-home .ex-aether .ex-link {margin-top:10px}
+  .ex-home .ex-product.ex-aether figure {width:min(100%,400px);margin-inline:auto}
+}

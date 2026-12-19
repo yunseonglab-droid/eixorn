@@ -7,9 +7,11 @@
     const {width, height} = field;
     const {sin, cos, PI} = Math;
     const light = ctx.createLinearGradient(0, 0, width, 0);
-    const ink = getComputedStyle(field).getPropertyValue('--eixorn-text').trim();
-    for (const [x, alpha] of [[0,'04'], [.2,'80'], [.69,'ed'], [1,'45']]) {
-      light.addColorStop(x, ink + alpha);
+    // Use numeric channels so WebKit's CSS color serialization cannot invalidate the gradient.
+    const ink = getComputedStyle(field).getPropertyValue('--eixorn-text').match(/#([0-9a-f]{6})/i)?.[1] ?? 'f4f4f4';
+    const rgb = ink.match(/../g).map(channel => parseInt(channel, 16)).join(',');
+    for (const [x, alpha] of [[0, .016], [.2, .5], [.69, .93], [1, .27]]) {
+      light.addColorStop(x, 'rgba(' + rgb + ',' + alpha + ')');
     }
     ctx.strokeStyle = light;
     ctx.lineWidth = 1.15;

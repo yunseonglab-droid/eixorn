@@ -252,6 +252,7 @@ const productLinks = Array.from(document.querySelectorAll('[data-product-link]')
 if (productLinks.length) {
   function openLegacyProductLink() {
     const hash = window.location.hash;
+    if (hash === '#trace') return;
     const link = hash === '#products' && filmGroup.classList.contains('home-products')
       ? document.querySelector('[data-products-link]')
       : productLinks.find(product => `#${product.id}` === hash);
@@ -266,28 +267,54 @@ if (hoverCatalog) {
   productLinks.forEach(card => {
     const film = card.querySelector('[data-logo-film]');
     let hovered = false;
+    let previewing = false;
     function showPoster() {
       film.pause();
       film.classList.remove('is-visible');
     }
+    function playFilm() {
+      if (!film.hasAttribute('src')) film.src = film.dataset.logoFilm;
+      if (film.readyState > 0) film.currentTime = 0;
+      film.play().catch(() => { previewing = false; });
+    }
+    // Play the TRACE startup once on arrival, then replay on hover.
+    if (film.hasAttribute('data-play-on-view') && 'IntersectionObserver' in window) {
+      const arrival = new IntersectionObserver(([entry]) => {
+        if (entry.intersectionRatio < .55 || reducedMotion.matches) {
+          if (previewing) showPoster();
+          previewing = false;
+          return;
+        }
+        if (!hovered && !previewing && !film.ended) {
+          previewing = true;
+          playFilm();
+        }
+      }, {threshold: .55});
+      arrival.observe(film);
+      film.addEventListener('ended', () => {
+        arrival.disconnect();
+        previewing = false;
+        showPoster();
+      }, {once:true});
+    }
     card.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
       hovered = true;
-      if (!film.hasAttribute('src')) film.src = film.dataset.logoFilm;
-      if (film.readyState > 0) film.currentTime = 0;
-      // The poster stays visible while loading or if playback is blocked.
-      film.play().catch(() => {});
+      if (!previewing) playFilm();
     });
     card.addEventListener('pointerleave', () => {
       hovered = false;
-      showPoster();
+      if (!previewing) showPoster();
     });
     film.addEventListener('playing', () => {
-      if (hovered && !reducedMotion.matches) film.classList.add('is-visible');
+      if ((hovered || previewing) && !reducedMotion.matches) film.classList.add('is-visible');
     });
     film.addEventListener('error', showPoster);
     reducedMotion.addEventListener('change', event => {
-      if (event.matches) showPoster();
+      if (event.matches) {
+        previewing = false;
+        showPoster();
+      }
     });
   });
 } else if (filmGroup && 'IntersectionObserver' in window) {
