@@ -46,19 +46,19 @@
   <div class="trace-wrap">
     <section class="trace-intro" aria-labelledby="trace-title">
       <div class="trace-copy">
-        <p class="trace-version">0.9.6 Preview &nbsp; / &nbsp; Build 36</p>
+        <p class="trace-version">0.9.6 Preview &nbsp; / &nbsp; Build 37</p>
         <h1 class="trace-logo" id="trace-title"><img src="/eixorn/assets/trace/mark.svg" width="100" height="100" alt="">TRACE</h1>
         <p class="trace-body">사진 속 밝기와 명암차를 측정하고 조명 수 후보를 비교하는 Mac 앱입니다.</p>
-        <a class="trace-action" href="https://github.com/yunseonglab-droid/eixorn/releases/download/trace-macos-36/Trace-full-36.zip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Mac용 TRACE 다운로드</a>
+        <a class="trace-action" href="https://github.com/yunseonglab-droid/eixorn/releases/download/trace-macos-37/Trace-37.dmg"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Mac용 TRACE 다운로드</a>
         <button hidden type="button" class="trace-copy-link" data-ok="링크를 복사했습니다" data-fail="주소를 길게 눌러 복사하세요"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 15l6-6M8 10l-3 3a4.25 4.25 0 0 0 6 6l3-3M10 8l3-3a4.25 4.25 0 1 1 6 6l-3 3"/></svg><span aria-live="polite">Mac용 다운로드 링크 복사</span></button>
-        <p class="trace-caption">무료 &nbsp;·&nbsp; ZIP &nbsp;·&nbsp; 202 MB &nbsp;·&nbsp; AI 모델 별도 설치</p>
+        <p class="trace-caption">무료 &nbsp;·&nbsp; DMG &nbsp;·&nbsp; 204 MB &nbsp;·&nbsp; 모델 1개 설치 필수</p>
         <p class="trace-license">비상업 연구 미리보기, 재배포 금지</p>
       </div>
       <figure class="trace-preview" aria-label="설치 화면 미리보기">
         <div aria-live="polite">
           <img id="trace-records" src="/eixorn/assets/trace/records.png" alt="이 Mac에 분석 기록을 저장할지 선택하는 화면" width="1328" height="868" hidden>
-          <img id="trace-models" src="/eixorn/assets/trace/models.png" alt="표준 r23 5B와 경량 Lite Q8의 다운로드 용량과 필요 공간 비교" width="1328" height="868">
-          <img id="trace-progress" src="/eixorn/assets/trace/progress.png" alt="표준 모델 설치 진행률과 일시 정지 버튼" width="1328" height="868" hidden>
+          <img id="trace-models" src="/eixorn/assets/trace/models-37.png" alt="표준 r23 5B와 경량 Lite Q8의 다운로드 용량과 필요 공간 비교" width="1328" height="868">
+          <img id="trace-progress" src="/eixorn/assets/trace/progress-37.png" alt="표준 모델 설치 진행률과 일시 정지 버튼" width="1328" height="868" hidden>
         </div>
         <figcaption hidden>
           <button type="button" aria-controls="trace-records" aria-pressed="false"><span>01</span> 기록 설정</button>
@@ -78,29 +78,27 @@
     <section class="trace-guide" aria-labelledby="install">
       <h2 id="install">설치 안내</h2>
       <div>
-        <p class="trace-note">Apple 공증 전 버전입니다. 출처를 신뢰하고 ZIP 검증값이 일치할 때만 설치하세요.</p>
+        <p class="trace-note">Apple 공증을 마친 설치 파일입니다. 검증값이 다르거나 손상·악성 소프트웨어 경고가 뜨면 설치를 중단하세요.</p>
         <details>
-          <summary><span>01</span>ZIP 파일 확인</summary>
-          <p>Mac의 터미널에 아래 명령을 입력하고 한 칸 띄우세요. 내려받은 ZIP을 터미널로 끌어 놓고 Return을 누른 뒤 아래 SHA-256과 비교하세요.</p>
+          <summary><span>01</span>DMG 파일 확인</summary>
+          <p>Mac의 터미널에 아래 명령을 입력하고 한 칸 띄우세요. 내려받은 DMG을 터미널로 끌어 놓고 Return을 누른 뒤 아래 SHA-256과 비교하세요.</p>
           <code>shasum -a 256</code>
-          <div class="trace-check"><a href="https://github.com/yunseonglab-droid/eixorn/releases/download/trace-macos-36/Trace-full-36.zip.sha256">SHA-256 파일 받기 ↓</a>
+          <div class="trace-check"><a href="https://github.com/yunseonglab-droid/eixorn/releases/download/trace-macos-37/Trace-37.dmg.sha256">SHA-256 파일 받기 ↓</a>
             <button type="button" data-copy hidden data-ok="복사됨" data-fail="선택한 값 복사">검증값 복사</button>
           </div>
-          <code id="checksum">13d22bdfe8bb79ea928c732f839fdcc73f555c8d1f11e5c92772b971f3e0184b</code>
+          <code id="checksum">d99e2810eceb462bd9f6b619f3cbb78a0fa58ff2541c47c7e9c0580572b6ae72</code>
         </details>
         <details>
           <summary><span>02</span>설치와 첫 실행</summary>
-          <p>기존 TRACE를 종료하고 ZIP을 푸세요. TRACE.app을 응용 프로그램 폴더로 옮겨 여세요. Build 21 사용자는 앱을 직접 교체해야 합니다.</p>
-          <p>개발자를 확인할 수 없다는 이유로 차단된 경우에만 아래 절차를 따르세요. 파일 손상이나 악성 소프트웨어 경고가 보이면 열지 마세요.</p>
-          <p><b>macOS 15 이상</b> 시스템 설정 → 개인정보 보호 및 보안에서 TRACE를 확인하고 ‘그래도 열기’를 누르세요.</p>
-          <p><b>macOS 14</b> Finder에서 TRACE를 우클릭한 뒤 열기를 선택하세요.</p>
+          <p>기존 TRACE를 종료하세요. Trace-37.dmg를 열고 ‘TRACE 설치’를 두 번 클릭하세요. 설치 위치를 확인하고 ‘설치’를 누르세요. 기존 앱이 있으면 ‘기존 앱 보관 후 설치’를 선택하세요.</p>
+          <p>앱 설치가 끝나면 ‘설정 계속’을 누르세요. 이미 설치한 모델이 있으면 자동으로 확인합니다.</p>
           <p>이전 버전에서 기록 오류가 보이면 키체인 항목을 지우지 말고 최신 TRACE로 돌아오세요.</p>
         </details>
         <details>
           <summary><span>03</span>분석 기록과 모델 선택</summary>
           <p>‘분석 기록’에서 이 Mac에 저장할지 선택하고 ‘계속’을 누르세요.</p>
           <a class="trace-screen" href="/eixorn/assets/trace/records.png"><img loading="lazy" width="1328" height="868" src="/eixorn/assets/trace/records.png" alt="이 Mac에 분석 기록을 저장할지 선택하는 화면"><span>화면 크게 보기 ↗</span></a>
-          <p>표준 모델을 권장합니다. 공간이 부족하면 경량을 선택하세요.</p>
+          <p>TRACE를 시작하려면 모델 하나를 설치하세요. 표준을 권장하며 공간이 부족하면 경량을 선택할 수 있습니다.</p>
           <table>
             <thead><tr><th>모델</th><th>다운로드</th><th>필요 공간</th></tr></thead>
             <tbody>
@@ -108,9 +106,9 @@
               <tr><th>경량 <small>Lite Q8</small></th><td>481 MB</td><td>1.05 GB</td></tr>
             </tbody>
           </table>
-          <a class="trace-screen" href="/eixorn/assets/trace/models.png"><img loading="lazy" width="1328" height="868" src="/eixorn/assets/trace/models.png" alt="표준 r23 5B와 경량 Lite Q8의 다운로드 용량과 필요 공간 비교"><span>화면 크게 보기 ↗</span></a>
-          <p>다운로드 중에 ‘측광 먼저 시작’을 눌러도 됩니다. 멈춘 다운로드는 ‘이어받기’로 계속하세요. 모델 없이도 측광할 수 있습니다.</p>
-          <a class="trace-screen" href="/eixorn/assets/trace/progress.png"><img loading="lazy" width="1328" height="868" src="/eixorn/assets/trace/progress.png" alt="표준 모델 설치 진행률과 일시 정지 버튼"><span>화면 크게 보기 ↗</span></a>
+          <a class="trace-screen" href="/eixorn/assets/trace/models-37.png"><img loading="lazy" width="1328" height="868" src="/eixorn/assets/trace/models-37.png" alt="표준 r23 5B와 경량 Lite Q8의 다운로드 용량과 필요 공간 비교"><span>화면 크게 보기 ↗</span></a>
+          <p>다운로드가 멈추면 ‘이어받기’를 누르세요. 파일 검증과 설치가 끝나면 ‘TRACE 시작’을 누르세요. 이때 시작 모션이 재생되고 메인 화면이 열립니다.</p>
+          <a class="trace-screen" href="/eixorn/assets/trace/progress-37.png"><img loading="lazy" width="1328" height="868" src="/eixorn/assets/trace/progress-37.png" alt="표준 모델 설치 진행률과 일시 정지 버튼"><span>화면 크게 보기 ↗</span></a>
           <p>조명 수는 현재 데이터에 근거한 추정입니다. 반사판과 배경광은 사진만으로 구분하기 어렵습니다.</p>
         </details>
         <details>
