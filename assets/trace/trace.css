@@ -155,9 +155,27 @@
 .ex-home .home-products .ex-trace .ex-brand video {width:min(100%,310px);object-fit:cover}
 
 /* TRACE product detail */
-.case-trace .case-brand {aspect-ratio:1280/776;max-height:clamp(220px,39svh,420px);background:var(--bg)}
-.case-trace .case-brand :is(img,video) {object-fit:cover}
-.case-trace .case-heading {padding-top:clamp(20px,2vw,32px)}
+.case-trace {padding-top:0}
+.trace-opening {
+  position:relative;display:grid;place-items:center;background:var(--bg);
+  height:calc(100vh - var(--header));height:calc(100svh - var(--header));min-height:280px
+}
+.trace-opening .case-back {position:absolute;z-index:1;top:clamp(8px,2.5vh,28px);left:var(--gutter)}
+.trace-opening .trace-film {position:absolute;inset:0;aspect-ratio:auto;border-radius:0;background:inherit}
+.trace-opening .trace-film :is(img,video) {
+  /* Center the native motion and blend the edges of the movie into the page. */
+  inset:48% auto auto 50%;transform:translate(-50%,-50%);max-width:none;
+  width:min(138vw,102vh);width:min(138vw,102svh);height:auto;
+  mask-image:radial-gradient(closest-side,black 78%,transparent)
+}
+.trace-opening .hero-action {line-height:1.25;bottom:clamp(12px,4svh,48px)}
+@media (max-height:500px) {
+  .trace-opening .trace-film :is(img,video) {width:min(130vw,70svh);top:46%}
+  .trace-opening .hero-action {gap:6px;font-size:14px}
+  .trace-opening .hero-action span {height:14px}
+}
+.case-trace #overview {scroll-margin-top:calc(-1 * var(--work-nav))}
+.case-trace .case-heading {padding-top:clamp(50px,7vw,112px)}
 .case-trace .case-heading h2 {margin-top:10px}
 .case-trace .trace-action {margin-top:22px}
 .trace-example {background:var(--eixorn-surface);padding-block:clamp(48px,6vw,98px)}

@@ -20,11 +20,11 @@
 <link rel="icon" href="/eixorn/assets/eixorn-favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="stylesheet" href="/eixorn/assets/site.css?v=reading-20261130">
 
-<script src="/eixorn/assets/site.js?v=trace-intro-36" defer></script>
+<script src="/eixorn/assets/site.js?v=sight-opening-36" defer></script>
 <link rel="stylesheet" href="/eixorn/assets/2027/tokens.css">
 <link rel="stylesheet" href="/eixorn/assets/2027/studio.css">
 
-<link rel="stylesheet" href="/eixorn/assets/trace/trace.css?v=sight-36">
+<link rel="stylesheet" href="/eixorn/assets/trace/trace.css?v=sight-opening-36">
 <script src="/eixorn/assets/trace/trace.js?v=products-36" defer></script>
 </head>
 <body class="case" id="top">
@@ -41,13 +41,17 @@
     <a class="lang-link" href="/eixorn/en/trace/" hreflang="en" lang="en" aria-label="English">EN</a>
   </div>
 </header>
-<main id="main" class="ex27 ex-page"><section class="case-hero case-trace"><div class="wrap">
+<main id="main" class="ex27 ex-page"><section class="case-hero case-trace">
+    <div class="trace-opening">
       <a class="case-back" href="/eixorn/products/#trace"><span aria-hidden="true">←</span> 전체 제품</a>
-      <div class="case-brand logo-film" data-logo-films>
+      <div class="trace-film logo-film" data-logo-films data-film-stage>
         <h1 class="visually-hidden">TRACE</h1>
-        <img src="/eixorn/assets/trace/intro.png" width="1280" height="776" alt="" decoding="async">
-        <video data-logo-film="/eixorn/assets/trace/intro.mp4" width="1280" height="776" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <img src="/eixorn/assets/trace/opening.png" width="1408" height="1408" alt="" decoding="async">
+        <video data-logo-film="/eixorn/assets/trace/opening.mp4" width="1408" height="1408" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       </div>
+      <a class="hero-action" href="#overview">TRACE 알아보기<span aria-hidden="true"></span></a>
+    </div>
+    <div class="wrap" id="overview">
       <div class="case-heading">
         <div>
           <p class="eyebrow">TRACE &nbsp; / &nbsp; Mac용 조명 분석 도구</p>
@@ -101,7 +105,7 @@
           <div class="sight-model">
             <p class="eyebrow">표준 · 권장</p>
             <h3>TRACE Sight 5B</h3>
-            <p>약 52억 개의 매개변수를 갖춘 표준 모델입니다. 조명 수 후보를 비교할 때는 두 모델 중 평가 결과가 더 좋은 5B를 권장합니다.</p>
+            <p>약 52억 개의 매개변수를 갖춘 표준 모델입니다. 평가에서 상위 두 후보에 기록된 조명 수가 더 자주 포함돼, 공간이 충분하다면 5B를 권장합니다.</p>
             <dl>
               <div><dt>다운로드</dt><dd>2.93 GB</dd></div>
               <div><dt>설치 시 여유 공간</dt><dd>3.62 GB</dd></div>
@@ -111,7 +115,7 @@
           <div class="sight-model">
             <p class="eyebrow">경량</p>
             <h3>TRACE Sight Lite Q8</h3>
-            <p>5B의 예측을 따라 배우도록 만든 경량 모델입니다. 다운로드 용량을 약 84% 줄여 저장 공간이 부족한 Mac에서도 같은 기능을 쓸 수 있습니다.</p>
+            <p>5B의 예측 결과를 학습한 경량 모델입니다. 출력층 가중치는 8비트로 저장합니다. 다운로드 용량을 약 84% 줄여 저장 공간이 부족한 Mac에서도 같은 기능을 쓸 수 있습니다.</p>
             <dl>
               <div><dt>다운로드</dt><dd>481 MB</dd></div>
               <div><dt>설치 시 여유 공간</dt><dd>1.05 GB</dd></div>
@@ -119,7 +123,7 @@
             </dl>
           </div>
         </div>
-        <p class="sight-evaluation">실사 사진 122장을 Medium으로 분석해, 상위 두 후보 중 하나가 사진 설명과 수집 메모에 적힌 조명 수와 일치한 장수를 셌습니다. 개발용 자료를 사용한 비교로, 실제 촬영 환경에서의 정확도를 보장하지 않습니다.</p>
+        <p class="sight-evaluation">실사 사진 122장을 Medium으로 분석했습니다. 사진 설명과 수집 메모에서 추정한 조명 수가 상위 두 후보에 포함된 사진을 집계했습니다. 개발용 자료를 사용한 비교로, 실제 촬영 환경에서의 정확도를 보장하지 않습니다.</p>
         <p>처음 실행할 때 모델을 선택하고 나중에 설정에서 바꿀 수 있습니다. 두 모델 모두 Light, Medium, Pro 세 가지 분석 강도를 지원합니다.</p>
       </div>
     </section>

@@ -319,6 +319,9 @@ if (hoverCatalog) {
   });
 } else if (filmGroup && 'IntersectionObserver' in window) {
   const visible = new Set();
+  // A zoomed intro extends past its clipping box. Observe the visible stage instead.
+  const stageFor = film => film.closest('[data-film-stage]') || film;
+  const filmFor = new Map();
   let active = null;
   function centerDistance(film) {
     const rect = film.getBoundingClientRect();
@@ -338,15 +341,16 @@ if (hoverCatalog) {
     });
   }
   function keepPoster(film) {
-    observer.unobserve(film);
+    observer.unobserve(stageFor(film));
     visible.delete(film);
     film.classList.remove('is-visible');
     syncPlayback();
   }
   const observer = new IntersectionObserver(entries => {
     entries.forEach(({target, intersectionRatio}) => {
-      if (intersectionRatio >= .55) visible.add(target);
-      else visible.delete(target);
+      const film = filmFor.get(target);
+      if (intersectionRatio >= .55) visible.add(film);
+      else visible.delete(film);
     });
     syncPlayback();
   }, { threshold: .55 });
@@ -366,7 +370,9 @@ if (hoverCatalog) {
     film.addEventListener('playing', () => film.classList.add('is-visible'));
     film.addEventListener('ended', () => keepPoster(film), { once: true });
     film.addEventListener('error', () => keepPoster(film), { once: true });
-    observer.observe(film);
+    const stage = stageFor(film);
+    filmFor.set(stage, film);
+    observer.observe(stage);
   });
   document.addEventListener('visibilitychange', syncPlayback);
   reducedMotion.addEventListener('change', syncPlayback);
