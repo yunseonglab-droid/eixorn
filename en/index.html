@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
-<meta name="description" content="EIXORN is an independent studio rooted in photography and exhibitions. We build REM404 for exhibitions and Aether for image restoration.">
+<meta name="description" content="EIXORN is an independent studio rooted in photography and exhibitions. We build REM404 for exhibitions, Aether for image restoration and TRACE for lighting analysis.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EIXORN">
 <meta property="og:title" content="EIXORN — Independent design &amp; engineering studio">
-<meta property="og:description" content="Make it easy to return to what you’ve kept. EIXORN is the independent studio behind REM404 and Aether.">
+<meta property="og:description" content="Make it easy to return to what you’ve kept. EIXORN is the independent studio behind REM404, Aether and TRACE.">
 <meta property="og:image" content="https://yunseonglab-droid.github.io/eixorn/assets/eixorn-share-en.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -24,6 +24,8 @@
 <link rel="stylesheet" href="/eixorn/assets/2027/tokens.css">
 <link rel="stylesheet" href="/eixorn/assets/2027/studio.css?v=photo-study-1">
 <script defer src="/eixorn/assets/2027/studio.js?v=photo-study-1"></script>
+<link rel="stylesheet" href="/eixorn/assets/trace/trace.css">
+<script src="/eixorn/assets/trace/trace.js" defer></script>
 </head>
 <body class="home" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -33,6 +35,7 @@
     <nav class="main-nav" aria-label="Main navigation">
       <a href="/eixorn/en/company/">Company</a>
       <a href="/eixorn/en/products/" data-products-link>Products</a>
+      <a class="trace-nav" href="/eixorn/en/download/" aria-label="Download"><span>Download</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
       <a href="/eixorn/en/profile/">Profile</a>
     </nav>
     <a class="lang-link" href="/eixorn/" hreflang="ko" lang="ko" aria-label="한국어">KO</a>
@@ -74,6 +77,16 @@
     </div>
   </section>
   <div class="home-products" id="products" data-logo-films>
+    <section id="trace" class="trace-feature" aria-labelledby="trace-heading">
+      <div class="trace-copy">
+        <h2 class="trace-logo" id="trace-heading"><img src="/eixorn/assets/trace/mark.svg" width="100" height="100" alt="">TRACE</h2>
+        <p class="trace-headline">Read the light<br>in a photograph.</p>
+        <p class="trace-body">Measure the contrast in a selected area, see which side is brighter and compare light count estimates from TRACE Sight.</p>
+        <a class="trace-action" href="/eixorn/en/download/">Download TRACE<span aria-hidden="true">→</span></a>
+        <p class="trace-caption">macOS · 0.9.6 Preview · Free</p>
+      </div>
+      <canvas data-light-field width="1280" height="740" aria-hidden="true"></canvas>
+    </section>
     <section class="ex-product ex-rem ex-paper" aria-label="REM404">
       <div class="ex-brand"><a href="/eixorn/en/rem404/" id="rem404" data-product-link><img src="/eixorn/assets/rem404-wordmark.svg" width="187" height="60" alt="REM404"></a><video data-logo-film="/eixorn/assets/rem404-home.mp4?v=white-bg" width="1280" height="720" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
       <h2>Beyond the picture.<br class="ex-mobile"> A memory.</h2>
@@ -151,10 +164,10 @@
   </section>
   <section class="ex-profile" aria-labelledby="profile-title">
     <div><p class="ex-label">Studio profile</p>
-      <h2 id="profile-title">We design and build<br>REM404 and Aether.</h2>
+      <h2 id="profile-title">We design and build<br>REM404, Aether and TRACE.</h2>
       <dl><dt>Studio</dt><dd>Independent design &amp; engineering</dd>
       <dt>Lead</dt><dd>Yunseong Um</dd>
-      <dt>Products</dt><dd>REM404 · Aether</dd></dl>
+      <dt>Products</dt><dd>REM404 · Aether · TRACE</dd></dl>
       <div class="ex-links"><a class="ex-link" href="/eixorn/en/company/">Company <svg class="ex-arrow" viewBox="0 0 15 10" width="15" height="10" aria-hidden="true"><path d="M0 5h13.4M9.2 .8L13.4 5 9.2 9.2" fill="none" stroke="currentColor" stroke-width="1.35"/></svg></a><a class="ex-link" href="/eixorn/en/profile/">Profile <svg class="ex-arrow" viewBox="0 0 15 10" width="15" height="10" aria-hidden="true"><path d="M0 5h13.4M9.2 .8L13.4 5 9.2 9.2" fill="none" stroke="currentColor" stroke-width="1.35"/></svg></a></div>
     </div>
     <a class="ex-business" href="/eixorn/card/" hreflang="ko">

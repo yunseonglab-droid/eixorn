@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="L1NsKIdmbwqKtGyCf36V3lC1_q_Q5zSYMCfEUcBB7wg">
 <meta name="theme-color" content="#090909">
-<meta name="description" content="엑소론(EIXORN)은 사진과 전시에서 출발한 독립 스튜디오입니다. REM404 전시 플랫폼과 Aether 이미지 복원 도구를 만듭니다.">
+<meta name="description" content="엑소론(EIXORN)은 사진과 전시에서 출발한 독립 스튜디오입니다. REM404 전시 플랫폼, Aether 이미지 복원 도구, TRACE 조명 분석 도구를 만듭니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="엑소론">
 <meta property="og:title" content="엑소론 (EIXORN) — 독립 디자인·엔지니어링 스튜디오">
-<meta property="og:description" content="기록을 다시 꺼내 쓸 수 있게. 엑소론은 REM404와 Aether를 만드는 독립 스튜디오입니다.">
+<meta property="og:description" content="기록을 다시 꺼내 쓸 수 있게. 엑소론은 REM404, Aether, TRACE를 만드는 독립 스튜디오입니다.">
 <meta property="og:image" content="https://yunseonglab-droid.github.io/eixorn/assets/eixorn-share-ko.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -25,6 +25,8 @@
 <link rel="stylesheet" href="/eixorn/assets/2027/tokens.css">
 <link rel="stylesheet" href="/eixorn/assets/2027/studio.css?v=photo-study-1">
 <script defer src="/eixorn/assets/2027/studio.js?v=photo-study-1"></script>
+<link rel="stylesheet" href="/eixorn/assets/trace/trace.css">
+<script src="/eixorn/assets/trace/trace.js" defer></script>
 </head>
 <body class="home" id="top">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -34,6 +36,7 @@
     <nav class="main-nav" aria-label="주 메뉴">
       <a href="/eixorn/company/">회사 소개</a>
       <a href="/eixorn/products/" data-products-link>제품 소개</a>
+      <a class="trace-nav" href="/eixorn/download/" aria-label="다운로드"><span>다운로드</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
       <a href="/eixorn/profile/">프로필</a>
     </nav>
     <a class="lang-link" href="/eixorn/en/" hreflang="en" lang="en" aria-label="English">EN</a>
@@ -75,6 +78,16 @@
     </div>
   </section>
   <div class="home-products" id="products" data-logo-films>
+    <section id="trace" class="trace-feature" aria-labelledby="trace-heading">
+      <div class="trace-copy">
+        <h2 class="trace-logo" id="trace-heading"><img src="/eixorn/assets/trace/mark.svg" width="100" height="100" alt="">TRACE</h2>
+        <p class="trace-headline">사진 한 장에서<br>빛을 읽습니다.</p>
+        <p class="trace-body">밝은 쪽과 선택 영역의 명암차를 측정하고, TRACE Sight가 제안하는 조명 수 후보를 비교하세요.</p>
+        <a class="trace-action" href="/eixorn/download/">TRACE 다운로드<span aria-hidden="true">→</span></a>
+        <p class="trace-caption">macOS · 0.9.6 Preview · 무료</p>
+      </div>
+      <canvas data-light-field width="1280" height="740" aria-hidden="true"></canvas>
+    </section>
     <section class="ex-product ex-rem ex-paper" aria-label="REM404">
       <div class="ex-brand"><a href="/eixorn/rem404/" id="rem404" data-product-link><img src="/eixorn/assets/rem404-wordmark.svg" width="187" height="60" alt="REM404"></a><video data-logo-film="/eixorn/assets/rem404-home.mp4?v=white-bg" width="1280" height="720" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
       <h2>사진 너머의 장면.<br class="ex-mobile"> 그 너머의 기억.</h2>
@@ -152,10 +165,10 @@
   </section>
   <section class="ex-profile" aria-labelledby="profile-title">
     <div><p class="ex-label">기업 프로필</p>
-      <h2 id="profile-title">REM404와 Aether를<br>직접 설계하고 개발합니다.</h2>
+      <h2 id="profile-title">REM404, Aether, TRACE를<br>직접 설계하고 개발합니다.</h2>
       <dl><dt>형태</dt><dd>독립 디자인·엔지니어링 스튜디오</dd>
       <dt>대표</dt><dd>엄윤성</dd>
-      <dt>제품</dt><dd>REM404 · Aether</dd></dl>
+      <dt>제품</dt><dd>REM404 · Aether · TRACE</dd></dl>
       <div class="ex-links"><a class="ex-link" href="/eixorn/company/">회사 소개 <svg class="ex-arrow" viewBox="0 0 15 10" width="15" height="10" aria-hidden="true"><path d="M0 5h13.4M9.2 .8L13.4 5 9.2 9.2" fill="none" stroke="currentColor" stroke-width="1.35"/></svg></a><a class="ex-link" href="/eixorn/profile/">프로필 <svg class="ex-arrow" viewBox="0 0 15 10" width="15" height="10" aria-hidden="true"><path d="M0 5h13.4M9.2 .8L13.4 5 9.2 9.2" fill="none" stroke="currentColor" stroke-width="1.35"/></svg></a></div>
     </div>
     <a class="ex-business" href="/eixorn/card/" hreflang="ko">
