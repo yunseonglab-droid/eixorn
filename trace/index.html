@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/eixorn/assets/2027/tokens.css">
 <link rel="stylesheet" href="/eixorn/assets/2027/studio.css">
 
-<link rel="stylesheet" href="/eixorn/assets/trace/trace.css?v=products-36">
+<link rel="stylesheet" href="/eixorn/assets/trace/trace.css?v=sight-36">
 <script src="/eixorn/assets/trace/trace.js?v=products-36" defer></script>
 </head>
 <body class="case" id="top">
@@ -91,12 +91,44 @@
         </figure>
       </div>
     </section>
+    <section class="sight-models wrap" id="sight" aria-labelledby="sight-title">
+      <header>
+        <h2 id="sight-title">TRACE Sight</h2>
+        <p>TRACE Sight는 엑소론이 자체 개발한 조명 분석 AI입니다. 사진 한 장을 여러 밝기 조건에서 분석해 조명 수 후보를 가능성이 높은 순서로 보여줍니다. 모든 분석은 사용자의 Mac에서 이루어집니다.</p>
+      </header>
+      <div>
+        <div class="sight-pair">
+          <div class="sight-model">
+            <p class="eyebrow">표준 · 권장</p>
+            <h3>TRACE Sight 5B</h3>
+            <p>약 52억 개의 매개변수를 갖춘 표준 모델입니다. 조명 수 후보를 비교할 때는 두 모델 중 평가 결과가 더 좋은 5B를 권장합니다.</p>
+            <dl>
+              <div><dt>다운로드</dt><dd>2.93 GB</dd></div>
+              <div><dt>설치 시 여유 공간</dt><dd>3.62 GB</dd></div>
+              <div><dt>상위 두 후보에 포함</dt><dd>113 / 122</dd></div>
+            </dl>
+          </div>
+          <div class="sight-model">
+            <p class="eyebrow">경량</p>
+            <h3>TRACE Sight Lite Q8</h3>
+            <p>5B의 예측을 따라 배우도록 만든 경량 모델입니다. 다운로드 용량을 약 84% 줄여 저장 공간이 부족한 Mac에서도 같은 기능을 쓸 수 있습니다.</p>
+            <dl>
+              <div><dt>다운로드</dt><dd>481 MB</dd></div>
+              <div><dt>설치 시 여유 공간</dt><dd>1.05 GB</dd></div>
+              <div><dt>상위 두 후보에 포함</dt><dd>97 / 122</dd></div>
+            </dl>
+          </div>
+        </div>
+        <p class="sight-evaluation">실사 사진 122장을 Medium으로 분석해, 상위 두 후보 중 하나가 사진 설명과 수집 메모에 적힌 조명 수와 일치한 장수를 셌습니다. 개발용 자료를 사용한 비교로, 실제 촬영 환경에서의 정확도를 보장하지 않습니다.</p>
+        <p>처음 실행할 때 모델을 선택하고 나중에 설정에서 바꿀 수 있습니다. 두 모델 모두 Light, Medium, Pro 세 가지 분석 강도를 지원합니다.</p>
+      </div>
+    </section>
     <section class="case-details wrap" aria-labelledby="case-details-title">
       <h2 id="case-details-title">기능과 사용 방법</h2>
       <div class="case-detail-list">
         <details>
           <summary>측광과 TRACE Sight</summary>
-          <div class="case-detail-content"><p>모델을 설치하지 않아도 사진에서 밝은 쪽과 영역별 명암차를 확인할 수 있습니다. 밝은 쪽은 사진의 밝기 분포를 가리키며 실제 광원 위치와 다를 수 있습니다.</p><p>TRACE Sight는 조명 수 후보를 가능성이 높은 순서로 보여줍니다. 반사판이나 배경광은 사진만으로 구분하기 어려워 실제 조명 수와 차이가 날 수 있습니다.</p></div>
+          <div class="case-detail-content"><p>모델을 설치하지 않아도 사진에서 밝은 쪽과 영역별 명암차를 확인할 수 있습니다. 밝은 쪽은 사진의 밝기 분포를 가리키며 실제 광원 위치와 다를 수 있습니다.</p><p>반사판이나 배경광은 사진만으로 구분하기 어려워 실제 조명 수와 차이가 날 수 있습니다.</p></div>
         </details>
         <details>
           <summary>보고서와 촬영 시트</summary>

@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/eixorn/assets/2027/tokens.css">
 <link rel="stylesheet" href="/eixorn/assets/2027/studio.css">
 
-<link rel="stylesheet" href="/eixorn/assets/trace/trace.css?v=products-36">
+<link rel="stylesheet" href="/eixorn/assets/trace/trace.css?v=sight-36">
 <script src="/eixorn/assets/trace/trace.js?v=products-36" defer></script>
 </head>
 <body class="case" id="top">
@@ -91,12 +91,44 @@
         </figure>
       </div>
     </section>
+    <section class="sight-models wrap" id="sight" aria-labelledby="sight-title">
+      <header>
+        <h2 id="sight-title">TRACE Sight</h2>
+        <p>EIXORN developed TRACE Sight to analyze lighting in photographs. It examines a photo at several brightness levels and ranks the possible light counts. All analysis runs locally on your Mac.</p>
+      </header>
+      <div>
+        <div class="sight-pair">
+          <div class="sight-model">
+            <p class="eyebrow">Standard · Recommended</p>
+            <h3>TRACE Sight 5B</h3>
+            <p>Our standard model has about 5.2 billion parameters. We recommend 5B for comparing light counts because its top two candidates matched the reference count more often in our evaluation.</p>
+            <dl>
+              <div><dt>Download</dt><dd>2.93 GB</dd></div>
+              <div><dt>Free space to install</dt><dd>3.62 GB</dd></div>
+              <div><dt>Top-two matches</dt><dd>113 / 122</dd></div>
+            </dl>
+          </div>
+          <div class="sight-model">
+            <p class="eyebrow">Compact</p>
+            <h3>TRACE Sight Lite Q8</h3>
+            <p>We trained Lite to follow the predictions of 5B. It offers the same features with an approximately 84% smaller download, making it a good fit for Macs with limited storage.</p>
+            <dl>
+              <div><dt>Download</dt><dd>481 MB</dd></div>
+              <div><dt>Free space to install</dt><dd>1.05 GB</dd></div>
+              <div><dt>Top-two matches</dt><dd>97 / 122</dd></div>
+            </dl>
+          </div>
+        </div>
+        <p class="sight-evaluation">We tested both models on 122 real photographs at Medium intensity. A match means one of the top two candidates agreed with the light count inferred from captions and collection notes. This development set does not establish real-world accuracy.</p>
+        <p>Choose a model at first launch or switch later in Settings. Both support Light, Medium and Pro analysis.</p>
+      </div>
+    </section>
     <section class="case-details wrap" aria-labelledby="case-details-title">
       <h2 id="case-details-title">Features and workflow</h2>
       <div class="case-detail-list">
         <details>
           <summary>Metering and TRACE Sight</summary>
-          <div class="case-detail-content"><p>Metering works without a model. The brighter side describes the distribution of light in the image and may differ from the physical light position.</p><p>TRACE Sight ranks possible light counts. Reflectors and background lighting can be hard to distinguish from a photograph, so the actual setup may differ.</p></div>
+          <div class="case-detail-content"><p>Metering works without a model. The brighter side describes the distribution of light in the image and may differ from the physical light position.</p><p>Reflectors and background lighting can be hard to distinguish from a photograph, so the actual setup may differ.</p></div>
         </details>
         <details>
           <summary>Reports and shooting sheets</summary>
