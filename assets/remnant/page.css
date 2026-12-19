@@ -1,0 +1,24 @@
+.rn{max-width:1180px;margin:auto;padding-block:clamp(56px,7vw,110px) 90px}
+.rn .rn-kicker{font:500 12px/1.6 ui-monospace,monospace;letter-spacing:.12em;color:#bbbcb6}
+.rn h1{font-size:clamp(43px,8.5vw,122px);font-weight:550;letter-spacing:.025em;line-height:1.06;margin:16px 0 36px}
+.rn-intro,.rn-row{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.rn h2{font-size:clamp(26px,3vw,44px);line-height:1.25;font-weight:550;letter-spacing:-.035em;word-break:keep-all}
+.rn p{font-size:clamp(16px,1.33vw,19px);line-height:1.75;color:#c3c3c3;text-wrap:pretty}
+.rn figure{margin:clamp(32px,5vw,64px) 0}
+.rn-stage{position:relative;overflow:hidden;border-radius:12px}
+.rn-stage img{display:block;width:100%;height:auto}
+.rn-mask{position:absolute;left:43.17%;top:48%;width:13.66%;height:21.67%;background:rgba(241,52,35,.55);box-shadow:inset 0 0 0 2px #ff442e}
+.rn figure:has(#base:checked) .rn-mask{display:none}
+.rn-tools{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}
+.rn figcaption{color:#acaca8;font-size:14px;line-height:1.5}
+.rn-toggle{display:flex;position:relative;border:1px solid #484848;border-radius:9px;padding:3px}
+.rn-toggle label{padding:8px 16px;cursor:pointer;font-size:14px;font-weight:500;border-radius:6px}
+.rn-toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.rn-toggle input:checked+label{background:#e7e8e3;color:#090909}
+.rn-toggle input:focus-visible+label{outline:2px solid #ff705b;outline-offset:2px}
+.rn-row{padding-block:clamp(30px,4vw,58px);border-top:1px solid #303030}
+.rn-row h2{font-size:clamp(22px,2.4vw,32px)}
+.rn-row .rn-kicker{display:block;margin-bottom:12px}
+.rn blockquote{margin:20px 0 0;border-left:2px solid #e7e8e3;padding-left:18px;line-height:1.7;font-size:17px;color:#f4f4f0}
+.rn .rn-end{padding-top:28px;border-top:1px solid #303030;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+@media(max-width:740px){.rn-row,.rn-intro{grid-template-columns:1fr;gap:18px}.rn h1{margin-bottom:24px}.rn-tools{gap:12px}.rn{padding-bottom:50px}}
