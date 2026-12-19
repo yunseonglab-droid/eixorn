@@ -142,14 +142,17 @@
 
 /* Identical product rhythm and image width below the original studio opening. */
 .ex-home .home-products .ex-product {padding-block:clamp(56px,6vw,104px)}
-.ex-home .home-products .ex-product h2 {margin-top:24px}
+/* Reserve the entire 256 × 144 film box even while the static wordmark is shown. */
+.ex-home .home-products .ex-brand {height:144px}
+.ex-home .home-products .ex-brand video {height:100%;object-fit:contain}
+.ex-home .home-products .ex-product h2 {margin-top:clamp(28px,3vw,40px)}
 .ex-home .home-products .ex-product figure {max-width:880px;margin-top:clamp(28px,3vw,48px)}
 .ex-home .home-products .ex-product figure img {border-radius:var(--eixorn-radius-paper)}
 .ex-home .home-products .ex-product figcaption {margin-top:16px}
 .ex-home .ex-trace {border-top:1px solid var(--eixorn-hairline);scroll-margin-top:calc(-1 * var(--work-nav))}
 .ex-home .ex-trace .ex-brand a {display:flex;justify-content:center;gap:.35em;letter-spacing:.1em}
 .ex-home .ex-trace .ex-brand img {width:1.25em}
-.ex-home .ex-trace .ex-brand video {width:min(100%,310px);height:124px;object-fit:cover}
+.ex-home .home-products .ex-trace .ex-brand video {width:min(100%,310px);object-fit:cover}
 
 /* TRACE product detail */
 .case-trace .case-brand {aspect-ratio:1280/776;max-height:clamp(220px,39svh,420px);background:var(--bg)}
