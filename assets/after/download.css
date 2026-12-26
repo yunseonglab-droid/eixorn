@@ -1,0 +1,8 @@
+.app-switch {display:flex;align-items:center;gap:28px;border-bottom:1px solid var(--eixorn-hairline);margin-top:18px}
+.app-switch a {font:550 14px/1.4 var(--eixorn-font);letter-spacing:.08em;color:var(--eixorn-faint);padding:14px 0;border-bottom:2px solid transparent}
+.app-switch a[aria-current],.app-switch a:hover {color:var(--eixorn-text);border-color:currentColor}
+.app-switch + .trace-intro {padding-top:clamp(40px,5vw,84px)}
+.after-download .trace-preview img {border-radius:10px;border:1px solid var(--eixorn-hairline)}
+.after-download .trace-logo img {width:1.12em}
+.after-download .trace-guide a {text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){.app-switch{margin:0 var(--pad)}.app-switch + .trace-intro{padding-top:28px}}
